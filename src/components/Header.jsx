@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { listServices, servicePath } from '../services/registry';
 
-export default function Header() {
+  export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdown, setServicesDropdown] = useState(false);

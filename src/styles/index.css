@@ -177,3 +177,42 @@ html {
   .blog-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .blog-marquee-track { animation: none; }
 }
+
+
+/* ===== Portfolio page (dark, animated background) ===== */
+.pf-root { position: relative; isolation: isolate; background: #040a1c; color: #cbd5e1; }
+.pf-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 0%, #0b1b4a 0%, #060f2e 45%, #040a1c 100%); }
+.pf-canvas { position: absolute; inset: 0; }
+.pf-grid { position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(148,163,184,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 10%, transparent 75%); }
+.pf-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(2,6,23,.65) 100%); }
+.pf-orb { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: .55; will-change: transform; }
+.pf-orb-1 { width: 46vw; height: 46vw; min-width: 320px; min-height: 320px; left: -12vw; top: -10vw; background: #2563eb; animation: pf-float-a 22s ease-in-out infinite; }
+.pf-orb-2 { width: 40vw; height: 40vw; min-width: 280px; min-height: 280px; right: -10vw; top: 22vh; background: #7c3aed; opacity: .42; animation: pf-float-b 26s ease-in-out infinite; }
+.pf-orb-3 { width: 34vw; height: 34vw; min-width: 240px; min-height: 240px; left: 25vw; bottom: -14vw; background: #06b6d4; opacity: .30; animation: pf-float-a 30s ease-in-out infinite reverse; }
+@keyframes pf-float-a { 0%,100% { transform: translate3d(0,0,0) scale(1);} 50% { transform: translate3d(6vw,5vh,0) scale(1.12);} }
+@keyframes pf-float-b { 0%,100% { transform: translate3d(0,0,0) scale(1);} 50% { transform: translate3d(-7vw,-6vh,0) scale(1.1);} }
+
+.pf-glass { background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.025)); border: 1px solid rgba(148,163,184,.16);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 20px 50px -25px rgba(0,0,0,.7); }
+.pf-glass-hover { transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+.pf-glass-hover:hover { transform: translateY(-4px); border-color: rgba(96,165,250,.5); box-shadow: 0 24px 55px -22px rgba(37,99,235,.55); }
+.pf-gradient-text { background: linear-gradient(90deg, #60a5fa, #a78bfa 55%, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pf-photo-ring { background: conic-gradient(from 0deg, #3b82f6, #8b5cf6, #22d3ee, #fbbf24, #3b82f6); animation: pf-spin 14s linear infinite; }
+@keyframes pf-spin { to { transform: rotate(360deg); } }
+@keyframes pf-bob { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-9px);} }
+.pf-bob { animation: pf-bob 5s ease-in-out infinite; }
+.pf-bob-2 { animation: pf-bob 6.5s ease-in-out infinite .8s; }
+@keyframes pf-caret { 50% { opacity: 0; } }
+.pf-caret { animation: pf-caret 1s steps(1) infinite; }
+.pf-reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.pf-reveal.is-in { opacity: 1; transform: none; }
+.pf-timeline::before { content: ''; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(#3b82f6, rgba(139,92,246,.2)); }
+@media (prefers-reduced-motion: reduce) {
+  .pf-orb, .pf-photo-ring, .pf-bob, .pf-bob-2, .pf-caret { animation: none !important; }
+  .pf-reveal { opacity: 1; transform: none; }
+}
