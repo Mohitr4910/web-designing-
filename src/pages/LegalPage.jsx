@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import SeoMeta from '../components/SeoMeta';
+import { seoDescription, DESC_FILLERS } from '../seo/meta';
 import { ShieldCheck, ChevronRight } from 'lucide-react';
 
 export default function LegalPage() {
@@ -101,7 +102,7 @@ export default function LegalPage() {
     <div>
       <SeoMeta 
         title={`${title} | WebLaunchPro`}
-        description={`Read the official ${title} for WebLaunchPro. Clear legal terms and transparent policies.`}
+        description={seoDescription(`Read the official ${title} of WebLaunchPro: clear legal terms, transparent policies and customer rights for our website services.`, DESC_FILLERS)}
         canonicalUrl={path}
       />
 

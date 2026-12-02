@@ -10,6 +10,9 @@ export const meta = {
   tags: ['Responsive Design', 'UI/UX Principles', 'PHP & MySQL'],
   image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1000&auto=format&fit=crop&q=80',
   readingTime: 6, // minutes
+  metaTitle: 'How to Plan a Successful Business Website in 2026',
+  metaDescription:
+    'Planning a business website? Follow this 7-step blueprint covering goals, user expectations, design, technical architecture and launch for better results.',
 };
 
 export default function Post() {

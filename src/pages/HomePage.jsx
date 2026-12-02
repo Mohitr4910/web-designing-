@@ -90,7 +90,7 @@ export default function HomePage() {
 
   const pageTitle = 'Website Development Agency in India | WebLaunchPro';
   const pageDescription =
-  'WebLaunchPro builds custom, responsive and SEO-friendly websites in India. Get professional website design, React, PHP, WordPress and e-commerce development. Get a free quote!';
+  'WebLaunchPro builds custom, responsive and SEO-friendly websites in India: website design, React, PHP, WordPress and e-commerce development. Get a free quote!';
 
   return (
     <div className="home-poppins">
@@ -117,6 +117,8 @@ export default function HomePage() {
               '@id': SITE_URL + '/#organization',
               name: 'WebLaunchPro',
               url: SITE_URL,
+              logo: SITE_URL + '/logo.png',
+              image: SITE_URL + '/og-image.jpg',
               telephone: '+919302770758',
               description: 'WebLaunchPro is a website development agency in India providing custom website design, full-stack development, WordPress, e-commerce websites and website maintenance for businesses.',
               areaServed: { '@type': 'Country', name: 'India' },

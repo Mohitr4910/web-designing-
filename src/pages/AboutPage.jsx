@@ -39,13 +39,13 @@ export default function AboutPage() {
   return (
     <div>
       <SeoMeta 
-        title="About Us - Web Design & Development Specialists | WebLaunchPro"
+        title="About Us - Web Design & Development Team | WebLaunchPro"
         description="Learn about our engineering philosophy, design methodology, and commitment to delivering responsive, high-performance websites for growing businesses."
         canonicalUrl="/about-us/"
         schemaJson={{
           "@context": "https://schema.org",
           "@type": "AboutPage",
-          "name": "About Mohit Web Designing",
+          "name": "About WebLaunchPro",
           "url": SITE_URL + "/about-us/",
           "description": "Specialists in website design and full-stack web development."
         }}

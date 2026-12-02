@@ -22,42 +22,29 @@ const entryFile = ['entry-server.js', 'entry-server.mjs']
   .find(f => fs.existsSync(f));
 if (!entryFile) throw new Error('dist-server/entry-server.js nahi mila. Pehle `vite build --ssr src/entry-server.jsx --outDir dist-server` chalao.');
 
-const { init, render, getRoutes, SITE_URL } = await import(pathToFileURL(entryFile).href);
+const { init, render, getRoutes, getAllRoutes, renderHeadTags, SITE_URL } = await import(pathToFileURL(entryFile).href);
 await init();
 const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
 
-const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-function buildHead(h) {
-  if (!h) return '';
-  const tags = [];
-  if (h.title) tags.push(`<title>${esc(h.title)}</title>`);
-  if (h.description) tags.push(`<meta name="description" content="${esc(h.description)}" />`);
-  if (h.canonical) tags.push(`<link rel="canonical" href="${esc(h.canonical)}" />`);
-  if (h.title) tags.push(`<meta property="og:title" content="${esc(h.title)}" />`);
-  if (h.description) tags.push(`<meta property="og:description" content="${esc(h.description)}" />`);
-  if (h.ogType) tags.push(`<meta property="og:type" content="${esc(h.ogType)}" />`);
-  if (h.ogImage) tags.push(`<meta property="og:image" content="${esc(h.ogImage)}" />`);
-  if (h.canonical) tags.push(`<meta property="og:url" content="${esc(h.canonical)}" />`);
-  if (h.schemaJson) {
-    const json = JSON.stringify(h.schemaJson).replace(/</g, '\\u003c');
-    tags.push(`<script id="route-schema-json" type="application/ld+json">${json}</script>`);
-  }
-  return tags.join('\n    ');
-}
+// <head> tags (title, description, canonical, robots, og:*, twitter:*, JSON-LD) - src/seo/headTags.js se
+const buildHead = h => renderHeadTags(h);
 
 function stripExistingHead(html) {
   return html
     .replace(/<title>[\s\S]*?<\/title>\s*/i, '')
     .replace(/<meta\s+name=["']description["'][^>]*>\s*/gi, '')
     .replace(/<link\s+rel=["']canonical["'][^>]*>\s*/gi, '')
-    .replace(/<meta\s+property=["']og:[^"']+["'][^>]*>\s*/gi, '');
+    .replace(/<meta\s+property=["']og:[^"']+["'][^>]*>\s*/gi, '')
+    .replace(/<meta\s+name=["']twitter:[^"']+["'][^>]*>\s*/gi, '')
+    .replace(/<meta\s+name=["']robots["'][^>]*>\s*/gi, '')
+    .replace(/<script[^>]*id=["']route-schema-json["'][^>]*>[\s\S]*?<\/script>\s*/gi, '');
 }
 
-const routes = getRoutes();
+const routes = getRoutes();                     // sitemap.xml me jayenge
+const pagesToRender = getAllRoutes ? getAllRoutes() : routes; // static HTML inka bhi banega (sitemap me nahi)
 let count = 0;
 
-for (const { url } of routes) {
+for (const { url } of pagesToRender) {
   const { html, head } = render(url);
   let page = stripExistingHead(template);
   page = page.replace('</head>', `    ${buildHead(head)}\n  </head>`);

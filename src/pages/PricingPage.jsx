@@ -4,45 +4,35 @@ import EcommercePricingSection from '../components/EcommercePricingSection';
 import ContactForm from '../components/ContactForm';
 import FaqAccordion from '../components/FaqAccordion';
 import SeoMeta from '../components/SeoMeta';
+import { SITE_URL } from '../config/site';
 import { ShieldCheck, Phone, CheckCircle2 } from 'lucide-react';
 
 export default function PricingPage() {
   return (
     <div>
       <SeoMeta 
-        title="Transparent Website & E-commerce Pricing Plans | WebLaunchPro"
+        title="Website & E-commerce Pricing Plans | WebLaunchPro"
         description="Affordable, clear website design and e-commerce development pricing packages with itemized features, 18% GST calculation, free SSL, and zero hidden fees."
         canonicalUrl="/pricing/"
         schemaJson={{
           "@context": "https://schema.org",
           "@type": "OfferCatalog",
           "name": "Web Design & Development Pricing Plans",
+          "url": SITE_URL + "/pricing/",
           "itemListElement": [
-            {
-              "@type": "Offer",
-              "name": "Standard Website Plan",
-              "price": "7999",
-              "priceCurrency": "INR"
-            },
-            {
-              "@type": "Offer",
-              "name": "Premium Website Plan",
-              "price": "13999",
-              "priceCurrency": "INR"
-            },
-            {
-              "@type": "Offer",
-              "name": "Premium Design E-commerce Plan",
-              "price": "21999",
-              "priceCurrency": "INR"
-            },
-            {
-              "@type": "Offer",
-              "name": "Multi-vendor Business & E-commerce Plan",
-              "price": "50000",
-              "priceCurrency": "INR"
-            }
-          ]
+            ["Standard Website Plan", "7999"],
+            ["Premium Website Plan", "13999"],
+            ["Premium Design E-commerce Plan", "21999"],
+            ["Multi-vendor Business & E-commerce Plan", "50000"]
+          ].map(([name, price]) => ({
+            "@type": "Offer",
+            "name": name,
+            "price": price,
+            "priceCurrency": "INR",
+            "availability": "https://schema.org/InStock",
+            "url": SITE_URL + "/pricing/",
+            "itemOffered": { "@type": "Service", "name": name, "provider": { "@type": "Organization", "name": "WebLaunchPro", "url": SITE_URL } }
+          }))
         }}
       />
 

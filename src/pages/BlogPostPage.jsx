@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { api } from '../services/api';
 import SeoMeta from '../components/SeoMeta';
 import { SITE_NAME } from '../config/site';
+import { seoTitle, seoDescription, DESC_FILLERS, canonicalUrl as toCanonical } from '../seo/meta';
 import { 
   Calendar, 
   Clock, 
@@ -67,35 +68,46 @@ export default function BlogPostPage() {
     ? new Date(published_at).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
     : 'Recent';
 
+  // Structured data (schema.org BlogPosting) - sirf valid, non-empty fields (khali image/date validation error deti hai)
+  const postUrl = toCanonical(`/blog/${slug}/`);
+  const imageAbs = featured_image
+    ? (/^https?:\/\//i.test(featured_image) ? featured_image : encodeURI(SITE_URL + (featured_image.startsWith('/') ? '' : '/') + featured_image))
+    : SITE_URL + '/og-image.jpg';
+  const blogSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': postUrl + '#article',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
+    headline: String(title).slice(0, 110),
+    description: post.meta_description || post.excerpt,
+    image: [imageAbs],
+    ...(published_at ? { datePublished: published_at } : {}),
+    dateModified: post.updated_at || published_at || undefined,
+    inLanguage: 'en-IN',
+    articleSection: category_name,
+    ...(tags.length ? { keywords: tags.map(t => t.name).join(', ') } : {}),
+    author: {
+      '@type': 'Person',
+      name: author_name || 'Mohit Rahangdale',
+      url: SITE_URL + '/about-us/'
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: { '@type': 'ImageObject', url: SITE_URL + '/logo.png' }
+    }
+  };
+
   return (
     <div>
-      <SeoMeta 
-        title={`${post.meta_title || title} | ${SITE_NAME}`}
-        description={post.meta_description || post.excerpt}
+      <SeoMeta
+        title={seoTitle(post.meta_title || title)}
+        description={seoDescription(post.meta_description || post.excerpt, DESC_FILLERS)}
         canonicalUrl={`/blog/${slug}/`}
         ogType="article"
         ogImage={featured_image}
-        schemaJson={{
-          "@context": "https://schema.org",
-          "@type": "BlogPosting",
-          "headline": title,
-          "image": [featured_image],
-          "datePublished": published_at,
-          "dateModified": post.updated_at || published_at,
-          "author": [{
-            "@type": "Person",
-            "name": author_name || "Mohit Web Designing Team"
-          }],
-          "publisher": {
-            "@type": "Organization",
-            "name": "Mohit Web Designing",
-            "logo": {
-              "@type": "ImageObject",
-              "url": SITE_URL + "/logo.png"
-            }
-          },
-          "description": post.excerpt
-        }}
+        schemaJson={blogSchema}
       />
 
       {/* Header & Breadcrumb */}

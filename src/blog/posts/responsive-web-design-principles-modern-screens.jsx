@@ -10,6 +10,9 @@ export const meta = {
   tags: ['Responsive Design', 'React & Vite', 'Core Web Vitals'],
   image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1000&auto=format&fit=crop&q=80',
   readingTime: 5, // minutes
+  metaTitle: 'Responsive Web Design Principles for Modern Screens',
+  metaDescription:
+    'Learn modern responsive web design: viewport units, fluid typography with clamp(), touch-target sizing and layouts for high-density and foldable screens.',
 };
 
 export default function Post() {

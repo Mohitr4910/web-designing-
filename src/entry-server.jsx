@@ -9,7 +9,8 @@ import App from './App';
 import { HeadCollectorContext } from './components/SeoMeta';
 import posts, { getTaxonomies } from './blog/registry';
 import services from './services/registry';
-import { SITE_URL } from './config/site';
+import { SITE_URL, SITE_LASTMOD } from './config/site';
+import { renderHeadTags } from './seo/headTags';
 
 // react-router v6 me StaticRouter 'react-router-dom/server' me hai, v7 me main package me.
 // (variable specifier: v7 me ye path exist nahi karta, isliye bundler isse resolve na kare)
@@ -22,7 +23,7 @@ export async function init() {
   }
 }
 
-export { SITE_URL };
+export { SITE_URL, renderHeadTags };
 
 export function render(url) {
   const head = { current: null };
@@ -36,28 +37,37 @@ export function render(url) {
   return { html, head: head.current };
 }
 
-// Jin pages ka static HTML banana hai unki list (blog posts/categories/tags apne aap judte hain)
+// Jin pages ka static HTML banana hai (aur jo sitemap.xml me jayenge) unki list.
+// Rule: yahan sirf wahi URL aate hain jinka canonical = unka apna URL (seo/meta.js, trailing slash ke saath).
+// Blog posts aur services apne aap judte hain; category/tag pages sirf tab jab wo "indexable" ho
+// (2+ posts, duplicate nahi - blog/registry.js getTaxonomies) - warna wo /blog/ par consolidate hote hain
+// aur sitemap me aate hi nahi (Ahrefs "Non-canonical page in sitemap" error yahin se band hota hai).
 export function getRoutes() {
   const { categories, tags } = getTaxonomies();
+  const latestPost = posts.reduce((m, p) => {
+    const d = p.updated_at || p.published_at || '';
+    return d > m ? d : m;
+  }, '');
+
   const pages = [
-    '/',
-    '/about-us/',
-    '/services/',
-    '/pricing/',
-    '/portfolio/',
-    '/contact-us/',
-    '/blog/',
-    '/privacy-policy/',
-    '/terms-and-conditions/',
-    '/refund-cancellation-policy/'
-  ].map(url => ({ url, lastmod: null }));
+    { url: '/', lastmod: SITE_LASTMOD },
+    { url: '/about-us/', lastmod: SITE_LASTMOD },
+    { url: '/services/', lastmod: SITE_LASTMOD },
+    { url: '/pricing/', lastmod: SITE_LASTMOD },
+    { url: '/portfolio/', lastmod: SITE_LASTMOD },
+    { url: '/contact-us/', lastmod: SITE_LASTMOD },
+    { url: '/blog/', lastmod: latestPost || SITE_LASTMOD },
+    { url: '/privacy-policy/', lastmod: SITE_LASTMOD },
+    { url: '/terms-and-conditions/', lastmod: SITE_LASTMOD },
+    { url: '/refund-cancellation-policy/', lastmod: SITE_LASTMOD }
+  ];
 
   return [
     ...pages,
     // Har service ka alag page (src/services/items/*.jsx se auto)
-    ...services.map(s => ({ url: `/services/${s.slug}/`, lastmod: s.updated_at })),
-    ...posts.map(p => ({ url: `/blog/${p.slug}/`, lastmod: p.updated_at || p.published_at || null })),
-    ...categories.map(c => ({ url: `/blog/category/${c.slug}/`, lastmod: null })),
-    ...tags.map(t => ({ url: `/blog/tag/${t.slug}/`, lastmod: null }))
+    ...services.map(s => ({ url: `/services/${s.slug}/`, lastmod: s.updated_at || SITE_LASTMOD })),
+    ...posts.map(p => ({ url: `/blog/${p.slug}/`, lastmod: p.updated_at || p.published_at || SITE_LASTMOD })),
+    ...categories.filter(c => c.indexable).map(c => ({ url: `/blog/category/${c.slug}/`, lastmod: c.lastmod || SITE_LASTMOD })),
+    ...tags.filter(t => t.indexable).map(t => ({ url: `/blog/tag/${t.slug}/`, lastmod: t.lastmod || SITE_LASTMOD }))
   ];
 }

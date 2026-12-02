@@ -115,19 +115,44 @@ export function getPost(slug) {
   return { ...post, related_posts: related, related_is_manual: manual.length > 0 };
 }
 
+/**
+ * Category/tag pages ka data.
+ *
+ * INDEXABLE RULE (SEO): sirf wahi category/tag page Google ke liye "apna canonical + sitemap" paata hai
+ *  - jisme kam se kam 2 posts hon (patla/thin page nahi), aur
+ *  - jiske posts ka set kisi dusre category/tag page jaisa na ho (duplicate page nahi).
+ * Baaki pages /blog/ par consolidate hote hain (canonical = /blog/) aur sitemap me nahi aate.
+ * Isse "Non-canonical page in sitemap" error kabhi nahi banta - naye posts add hone par rule apne aap chalta hai.
+ */
 export function getTaxonomies() {
   const cats = new Map();
   const tags = new Map();
+  const touch = (map, key, base, p) => {
+    const e = map.get(key) || { ...base, post_count: 0, post_slugs: [], lastmod: '' };
+    e.post_count += 1;
+    e.post_slugs.push(p.slug);
+    const d = p.updated_at || p.published_at || '';
+    if (d && d > e.lastmod) e.lastmod = d;
+    map.set(key, e);
+  };
   posts.forEach(p => {
-    const c = cats.get(p.category_slug) || { id: p.category_slug, name: p.category_name, slug: p.category_slug, post_count: 0 };
-    c.post_count += 1;
-    cats.set(p.category_slug, c);
-    p.tags.forEach(t => {
-      const e = tags.get(t.slug) || { id: t.slug, name: t.name, slug: t.slug };
-      tags.set(t.slug, e);
-    });
+    touch(cats, p.category_slug, { id: p.category_slug, name: p.category_name, slug: p.category_slug }, p);
+    p.tags.forEach(t => touch(tags, t.slug, { id: t.slug, name: t.name, slug: t.slug }, p));
   });
-  return { categories: [...cats.values()], tags: [...tags.values()] };
+
+  const categories = [...cats.values()];
+  const tagList = [...tags.values()];
+
+  const seen = new Set();
+  const mark = e => {
+    const sig = [...e.post_slugs].sort().join('|');
+    e.indexable = e.post_count >= 2 && !seen.has(sig);
+    if (e.indexable) seen.add(sig);
+  };
+  categories.forEach(mark);
+  tagList.forEach(mark);
+
+  return { categories, tags: tagList };
 }
 
 export default posts;

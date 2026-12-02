@@ -27,3 +27,7 @@ export const DEFAULT_AUTHOR = {
   bio: 'Web engineering specialist with extensive experience designing modern, responsive websites and high-performance digital platforms.',
   avatar: '/Tech Portrait with Coding Icons.webp',
 };
+
+// Core pages (home, about, services...) ka sitemap <lastmod>. Jab bhi in pages ka content badlo, ye date update karo.
+// (Blog posts / service pages ka lastmod unki apni `updated`/`date` meta se aata hai.)
+export const SITE_LASTMOD = '2026-12-02';

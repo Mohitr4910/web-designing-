@@ -3,6 +3,7 @@ import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { api } from '../services/api';
 import BlogCard from '../components/BlogCard';
 import SeoMeta from '../components/SeoMeta';
+import { seoTitle, seoDescription, DESC_FILLERS } from '../seo/meta';
 import { Search, Tag, Folder, ChevronRight } from 'lucide-react';
 
 export default function BlogListPage() {
@@ -31,27 +32,56 @@ export default function BlogListPage() {
     }
   };
 
-  // Determine current page heading
+  // ---- Heading + SEO meta (har taxonomy page ka apna unique title/description) ----
+  const prettify = slug => String(slug || '').replace(/-/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase());
+  const activeCategory = categorySlug ? (taxonomies.categories || []).find(c => c.slug === categorySlug) : null;
+  const activeTag = tagSlug ? (taxonomies.tags || []).find(t => t.slug === tagSlug) : null;
+  const total = pagination.total;
+  const firstTitle = posts[0]?.title;
+  const SUFFIX = ' | WebLaunchPro Blog';
+
   let activeTitle = 'Web Design & Web Development Insights';
   let activeDesc = 'In-depth engineering blueprints, responsive design principles, and e-commerce strategies from our core development team.';
+  let seoTitleText = seoTitle(activeTitle, SUFFIX);
+  let seoDescText = seoDescription(activeDesc, DESC_FILLERS);
+  let canonicalPath = '/blog/';
+  let robots = null;
+
   if (categorySlug) {
-    activeTitle = `Category: ${categorySlug.replace(/-/g, ' ').toUpperCase()}`;
-    activeDesc = `Articles and guides on ${categorySlug.replace(/-/g, ' ')}.`;
+    const name = activeCategory?.name || prettify(categorySlug);
+    activeTitle = `Category: ${name}`;
+    activeDesc = `${total} ${total === 1 ? 'article' : 'articles'} on ${name.toLowerCase()} from WebLaunchPro${firstTitle ? `, including "${firstTitle}"` : ''}. Practical guides for businesses building a website.`;
+    seoTitleText = seoTitle(`${name} Articles & Guides`, SUFFIX);
+    seoDescText = seoDescription(activeDesc, DESC_FILLERS);
+    // Sirf "indexable" (2+ posts, unique set) category ko apna canonical milta hai, baaki /blog/ par consolidate
+    if (activeCategory?.indexable) canonicalPath = `/blog/category/${categorySlug}/`;
+    else if (!activeCategory) robots = 'noindex, follow';
   } else if (tagSlug) {
-    activeTitle = `Tag: #${tagSlug}`;
-    activeDesc = `Technical topics tagged with #${tagSlug}.`;
+    const name = activeTag?.name || prettify(tagSlug);
+    activeTitle = `Tag: #${name}`;
+    activeDesc = `${total} ${total === 1 ? 'article' : 'articles'} tagged ${name} on the WebLaunchPro blog${firstTitle ? `, including "${firstTitle}"` : ''}. Web design and development guides.`;
+    seoTitleText = seoTitle(`${name} - Web Development Articles`, SUFFIX);
+    seoDescText = seoDescription(activeDesc, DESC_FILLERS);
+    if (activeTag?.indexable) canonicalPath = `/blog/tag/${tagSlug}/`;
+    else if (!activeTag) robots = 'noindex, follow';
   } else if (authorSlug) {
-    activeTitle = `Author: ${authorSlug.replace(/-/g, ' ').toUpperCase()}`;
+    activeTitle = `Author: ${prettify(authorSlug)}`;
+    activeDesc = `Articles written by ${prettify(authorSlug)} on web design, web development, SEO and e-commerce for growing businesses.`;
+    seoTitleText = seoTitle(`Articles by ${prettify(authorSlug)}`, SUFFIX);
+    seoDescText = seoDescription(activeDesc, DESC_FILLERS);
   } else if (searchQuery) {
     activeTitle = `Search Results for: "${searchQuery}"`;
+    seoTitleText = seoTitle('Search the WebLaunchPro Blog', '');
+    robots = 'noindex, follow'; // search results index nahi hone chahiye
   }
 
   return (
     <div>
-      <SeoMeta 
-        title={`${activeTitle} | WebLaunchPro Blog`}
-        description={activeDesc}
-        canonicalUrl="/blog/"
+      <SeoMeta
+        title={seoTitleText}
+        description={seoDescText}
+        canonicalUrl={canonicalPath}
+        robots={robots}
       />
 
       {/* Hero Banner with Search */}

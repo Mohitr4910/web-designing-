@@ -22,7 +22,7 @@ export default function ContactPage() {
         schemaJson={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
-          "name": "Contact Mohit Web Designing",
+          "name": "Contact WebLaunchPro",
           "url": SITE_URL + "/contact-us/",
           "description": "Contact info, phone number, and consultation booking for web design and development."
         }}

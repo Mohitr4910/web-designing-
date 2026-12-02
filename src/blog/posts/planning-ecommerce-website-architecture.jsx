@@ -10,6 +10,9 @@ export const meta = {
   tags: ['PHP & MySQL', 'E-commerce'],
   image: 'https://images.unsplash.com/photo-1556742049-0a67c5574f73?w=1000&auto=format&fit=crop&q=80',
   readingTime: 7, // minutes
+  metaTitle: 'Scalable E-commerce Website Architecture Guide',
+  metaDescription:
+    'Plan a scalable e-commerce website: product catalog schema, variations, cart logic, secure checkout, payment webhooks and OTP verification explained step by step.',
 };
 
 export default function Post() {

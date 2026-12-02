@@ -6,7 +6,6 @@ import {
   Mail, 
   Globe, 
   ShieldCheck, 
-  Lock
 } from 'lucide-react';
 
 export default function Footer() {
@@ -93,16 +92,6 @@ export default function Footer() {
               <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
               <span>SSL 256-Bit Encrypted</span>
             </span>
-            <span>•</span>
-            <a 
-              href="http://localhost:8000/admin/login.php" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="flex items-center gap-1 text-slate-400 hover:text-white transition"
-            >
-              <Lock className="w-3 h-3" />
-              <span>Admin Panel</span>
-            </a>
           </div>
         </div>
 
