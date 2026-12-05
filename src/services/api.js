@@ -428,6 +428,14 @@ export const api = {
         answer: 'Absolutely. Every website we engineer is 100% responsive. We test across actual iPhone, iPad, Android, laptop, and 4K desktop screens using fluid grids and modern CSS breakpoints to ensure flawless usability.'
       },
       {
+        id: 6, question: 'Why choose WebLaunchPro as a top website development company in India?',
+        answer: 'WebLaunchPro combines custom design, clean React, PHP and WordPress development, SEO-friendly structure, fast loading pages and direct phone or WhatsApp support. You work with one team from planning to launch and maintenance, and every project is built around your business goals rather than a generic template.'
+      },
+      {
+        id: 7, question: 'Do you work with clients across India?',
+        answer: 'Yes. We are based in Bhopal, Madhya Pradesh and deliver website development projects for startups, shops, institutions and growing brands across India. Meetings, reviews and approvals happen over phone, WhatsApp and video calls, so location is never a barrier.'
+      },
+      {
         id: 5, question: 'Do we get full administrative access to update our website content?',
         answer: 'Yes. Every website we build includes a secure, user-friendly CMS admin panel. You can easily modify page headlines, upload new images, update service descriptions, publish blog posts, and review customer inquiries without touching any code.'
       }

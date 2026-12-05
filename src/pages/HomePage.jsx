@@ -9,11 +9,8 @@ import {
   Phone
 } from 'lucide-react';
 import KeyFeaturesSection from '../components/KeyFeaturesSection';
-import PricingSection from '../components/PricingSection';
-// import EcommercePricingSection from '../components/EcommercePricingSection';
 import ServiceCard from '../components/ServiceCard';
 import PortfolioGrid from '../components/PortfolioGrid';
-import TestimonialsSlider from '../components/TestimonialsSlider';
 import FaqAccordion from '../components/FaqAccordion';
 import Developer3DMotionBackground from '../components/Developer3DMotionBackground';
 import CyberMatrix3DMotion from '../components/CyberMatrix3DMotion';
@@ -88,9 +85,9 @@ export default function HomePage() {
     { t: 'Proactive Maintenance', d: 'Security updates, scheduled backups and direct phone or chat support after launch.' }
   ];
 
-  const pageTitle = 'Website Development Agency in India | WebLaunchPro';
+  const pageTitle = 'Top Website Development Company in India | WebLaunchPro';
   const pageDescription =
-  'WebLaunchPro builds custom, responsive and SEO-friendly websites in India: website design, React, PHP, WordPress and e-commerce development. Get a free quote!';
+  'WebLaunchPro is a top website development company in India. We build custom, responsive, SEO-friendly websites and e-commerce stores. Get a free quote!';
 
   return (
     <div className="home-poppins">
@@ -108,7 +105,7 @@ export default function HomePage() {
               '@id': SITE_URL + '/#website',
               url: SITE_URL,
               name: 'WebLaunchPro',
-              description: 'Website development agency in India offering website design, development, e-commerce and maintenance services.',
+              description: 'Top website development company in India offering website design, development, e-commerce and maintenance services.',
               inLanguage: 'en-IN',
               publisher: { '@id': SITE_URL + '/#organization' }
             },
@@ -120,7 +117,7 @@ export default function HomePage() {
               logo: SITE_URL + '/logo.png',
               image: SITE_URL + '/og-image.jpg',
               telephone: '+919302770758',
-              description: 'WebLaunchPro is a website development agency in India providing custom website design, full-stack development, WordPress, e-commerce websites and website maintenance for businesses.',
+              description: 'WebLaunchPro is a top website development company in India providing custom website design, full-stack development, WordPress, e-commerce websites and website maintenance for businesses.',
               areaServed: { '@type': 'Country', name: 'India' },
               serviceType: [
                 'Website Development',
@@ -160,7 +157,7 @@ export default function HomePage() {
 
               {/* Only ONE H1 on the page */}
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
-                Website Development Agency in India –{' '}
+                Top Website Development Company in India –{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-300">
                   WebLaunchPro
                 </span>
@@ -168,23 +165,14 @@ export default function HomePage() {
 
 
 <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-  WebLaunchPro is a{" "}
-  <strong className="text-white">
-    website development agency in India
-  </strong>{" "}
-  providing professional{" "}
-  <strong className="text-white">
-    custom website development, business website design,
-    e-commerce development, WordPress development
-  </strong>{" "}
-  and{" "}
-  <strong className="text-white">
-    web application development
-  </strong>
-  . We build fast, responsive and secure websites tailored
-  to your business goals, helping startups, small businesses
-  and growing brands establish a strong online presence.
-</p>
+                WebLaunchPro is a{' '}
+                <strong className="text-white">top website development company in India</strong>{' '}
+                helping startups, small businesses and growing brands get found online. We deliver{' '}
+                <strong className="text-white">
+                  custom website development, business website design, e-commerce development and WordPress development
+                </strong>{' '}
+                with fast loading, mobile-friendly and search-engine-ready code, so your website brings in real enquiries.
+              </p>
 
 
               {/* CTAs */}
@@ -321,14 +309,14 @@ export default function HomePage() {
               </span>
 
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#081c4e] tracking-tight leading-tight">
-                Your Trusted Website Development Agency in India
+                Your Trusted Website Development Company in India
               </h2>
 
               <p className="text-slate-600 leading-7 text-[15px] sm:text-base">
-                WebLaunchPro is a website development agency in India focused on one thing: building websites that help businesses get found, build trust and generate enquiries. Your website is your 24/7 sales representative, and we design and develop it that way, with a clear structure, strong visuals and fast performance.
+                Choosing the top website development company in India starts with finding a team that understands your business, not just code. WebLaunchPro builds websites that help businesses get found on Google, build trust with visitors and turn clicks into enquiries. Your website works as your 24/7 sales representative, so we plan it with a clear structure, strong visuals and fast performance.
               </p>
               <p className="text-slate-600 leading-7 text-[15px] sm:text-base">
-                Our team handles the complete journey, from planning and UI/UX design to frontend and backend development, SEO-friendly setup, deployment and ongoing maintenance. Whether you need a simple business website, a WordPress site, an online store or a custom web application, you work with one team from idea to launch.
+                Our website development company in India handles the complete journey: planning, UI/UX design, frontend and backend development, SEO-friendly setup, deployment and ongoing maintenance. Whether you need a simple business website, a WordPress site, an online store or a custom web application, you work with one team from idea to launch, from our base in Bhopal, Madhya Pradesh to clients across India.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -367,10 +355,10 @@ export default function HomePage() {
               Our Services
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-[#081c4e] tracking-tight mb-4">
-              Services from a Full-Service Website Development Agency
+              Website Development Services from a Leading Company in India
             </h2>
             <p className="text-slate-600 text-base md:text-lg">
-              As a full-service website development agency in India, we offer custom website design, business and corporate websites, e-commerce stores, WordPress development and website maintenance under one roof.
+              As a full-service website development company in India, we offer custom website design, business and corporate websites, e-commerce stores, WordPress development and website maintenance under one roof.
             </p>
           </div>
 
@@ -462,12 +450,6 @@ export default function HomePage() {
       {/* G. Key Features */}
       <KeyFeaturesSection />
 
-      {/* H. Website Pricing */}
-      <PricingSection />
-
-      {/* I. E-commerce Pricing (commented out - un-comment import and tag to display) */}
-      {/* <EcommercePricingSection /> */}
-
       {/* J. Technologies */}
       <section className="py-20 bg-white border-t border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -476,7 +458,7 @@ export default function HomePage() {
               Modern Tech Stack
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-[#081c4e] tracking-tight mb-3">
-              Technologies Our Website Development Agency Uses
+              Technologies Our Website Development Company Uses
             </h2>
             <p className="text-slate-600 text-sm md:text-base">
               We use proven, modern technologies for fast, secure and easy-to-maintain websites, from React and PHP to WordPress and payment gateway integrations.
@@ -511,7 +493,7 @@ export default function HomePage() {
               Why Choose WebLaunchPro
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4">
-              Why Choose WebLaunchPro as Your Website Development Agency in India
+              Why Choose WebLaunchPro as Your Website Development Company in India
             </h2>
             <p className="text-slate-300 text-base">
               Honest pricing, clean code and reliable support, so your website keeps working for your business long after launch.
@@ -547,7 +529,7 @@ export default function HomePage() {
               Projects Delivered by Our Website Development Agency
             </h2>
             <p className="text-slate-600 text-base">
-              A selection of responsive business websites, custom portals and e-commerce stores built by our website development team.
+              A selection of websites and web applications from our portfolio, built with React, Django, MySQL and secure payment gateways by a top website development company in India.
             </p>
           </div>
 
@@ -565,12 +547,7 @@ export default function HomePage() {
             <h2 className="text-3xl md:text-4xl font-extrabold text-[#081c4e] tracking-tight mb-4">
               What Our Clients Say About WebLaunchPro
             </h2>
-            <p className="text-slate-600 text-base">
-              Feedback from business owners and managers who trusted WebLaunchPro with their website design and development.
-            </p>
           </div>
-
-          <TestimonialsSlider />
         </div>
       </section>
 
@@ -581,7 +558,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
           <div className="space-y-2 max-w-2xl">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-              Looking for a Website Development Agency in India?
+              Looking for a Top Website Development Company in India?
             </h2>
             <p className="text-blue-100 text-sm sm:text-base leading-relaxed">
               Tell us about your business and the website you want. We will suggest the right structure, timeline and budget, with no obligation.
@@ -614,7 +591,7 @@ export default function HomePage() {
               FAQs
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-[#081c4e] tracking-tight mb-4">
-              Website Development Agency FAQs
+              Website Development Company in India: FAQs
             </h2>
             <p className="text-slate-600 text-base">
               Answers to common questions about website design and development cost, timelines, payment terms and support.
