@@ -75,14 +75,14 @@ import { listServices, servicePath } from '../services/registry';
           <Link to="/" className="flex items-center gap-2.5 group">
             <img
               src="/favicon.webp"
-              alt="WebLaunchPro logo"
+              alt="WebLaunch-Pro logo"
               width="57"
               height="44"
               className="h-11 w-auto object-contain group-hover:scale-105 transition-transform"
             />
             <div>
               <span className="text-xl font-extrabold tracking-tight text-[#081c4e] block leading-none">
-                Weblaunch-<span className="text-blue-600">Pro</span>
+                WebLaunch-<span className="text-blue-600">Pro</span>
               </span>
               <span className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold block mt-0.5">
                 Web Design & Development
@@ -144,9 +144,6 @@ import { listServices, servicePath } from '../services/registry';
               )}
             </div>
 
-            <Link to="/pricing/" className={`hover:text-blue-600 transition ${location.pathname === '/pricing/' ? 'text-blue-600 font-semibold' : ''}`}>
-              Pricing
-            </Link>
             <Link to="/portfolio/" className={`hover:text-blue-600 transition ${location.pathname === '/portfolio/' ? 'text-blue-600 font-semibold' : ''}`}>
               Portfolio
             </Link>
@@ -200,7 +197,6 @@ import { listServices, servicePath } from '../services/registry';
             </div>
 
             <div className="border-t border-slate-100 pt-3 space-y-2">
-              <Link to="/pricing/" className="block py-1 text-slate-800 font-medium">Pricing Plans</Link>
               <Link to="/portfolio/" className="block py-1 text-slate-800 font-medium">Portfolio Showcase</Link>
               <Link to="/blog/" className="block py-1 text-slate-800 font-medium">Engineering Blog</Link>
               <Link to="/contact-us/" className="block py-1 text-slate-800 font-medium">Contact Us</Link>

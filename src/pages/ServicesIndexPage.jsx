@@ -24,7 +24,7 @@ export default function ServicesIndexPage() {
   return (
     <div>
       <SeoMeta 
-        title="Website Design & Web Development Services | WebLaunchPro"
+        title="Website Design & Web Development Services | WebLaunch-Pro"
         description="Explore our website design and web development services for businesses across India, from responsive business websites to complex e-commerce stores."
         canonicalUrl="/services/"
         schemaJson={{

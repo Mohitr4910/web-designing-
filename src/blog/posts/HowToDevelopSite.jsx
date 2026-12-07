@@ -31,7 +31,7 @@ export const meta = {
 
 const intro = [
   `If you run a business, a website is no longer optional. It's where customers check you out before they call, visit, or buy. But if you've never built one, the process can feel like a black box. How do you develop a website, and what actually happens between "I want a website" and "we're live"?`,
-  `At WebLaunchPro, we build websites for businesses every day, and the process is the same whether you hire an agency or build it yourself. Here are the eight steps.`,
+  `At WebLaunch-Pro, we build websites for businesses every day, and the process is the same whether you hire an agency or build it yourself. Here are the eight steps.`,
 ];
 
 // n = step number badge (kept from the "1. 2. 3." in your headings)
@@ -159,7 +159,7 @@ const sections = [
     id: 'website-cost-in-india',
     title: 'How much does it cost to develop a website in India?',
     blocks: [
-      { t: 'p', x: `Cost depends on the number of pages, the design, the features (like online ordering or payments) and the approach you choose. At WebLaunchPro, our pricing is simple and transparent:` },
+      { t: 'p', x: `Cost depends on the number of pages, the design, the features (like online ordering or payments) and the approach you choose. At WebLaunch-Pro, our pricing is simple and transparent:` },
       {
         t: 'table',
         head: ['Plan', 'Price'],
@@ -185,7 +185,7 @@ const faqs = [
   ['How do I start developing a website?', 'Start with your goal and a simple list of pages. Then choose a domain, hosting and a development approach.'],
   ['Do I need to know coding to develop a website?', 'Not for builders like Wix or WordPress. For custom websites, a developer or agency handles the code.'],
   ['What is the first step in the website development process?', 'Defining the goal and planning the structure. Skipping this causes most of the problems later.'],
-  ['How much does a website cost in India?', 'It depends on your requirements. At WebLaunchPro, plans start at ₹7,999 (plus 18% GST), and bigger projects are quoted individually.'],
+  ['How much does a website cost in India?', 'It depends on your requirements. At WebLaunch-Pro, plans start at ₹7,999 (plus 18% GST), and bigger projects are quoted individually.'],
 ];
 
 const faqSchema = {
@@ -475,7 +475,7 @@ export default function Post() {
       <div className="wl-cta">
         <h3>Ready to build your website?</h3>
         <p>
-          At WebLaunchPro, we take your idea from planning to launch, with a fast, mobile-friendly, SEO-ready website.
+          At WebLaunch-Pro, we take your idea from planning to launch, with a fast, mobile-friendly, SEO-ready website.
           Call us today for a free consultation and let's build something your customers will love.
         </p>
         <div className="wl-btns">

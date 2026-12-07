@@ -7,8 +7,8 @@ export default function NotFoundPage() {
   return (
     <div className="py-24 md:py-32 bg-white text-center">
       <SeoMeta 
-        title="Page Not Found (404) | WebLaunchPro"
-        description="The requested page could not be located on WebLaunchPro."
+        title="Page Not Found (404) | WebLaunch-Pro"
+        description="The requested page could not be located on WebLaunch-Pro."
       />
       
       <div className="max-w-md mx-auto px-4 space-y-6">
@@ -31,10 +31,10 @@ export default function NotFoundPage() {
             <span>Return to Homepage</span>
           </Link>
           <Link 
-            to="/pricing/" 
+            to="/contact-us/" 
             className="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs hover:bg-slate-200 transition"
           >
-            View Pricing Packages
+            Contact Us
           </Link>
         </div>
       </div>

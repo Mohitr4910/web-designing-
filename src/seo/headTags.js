@@ -13,7 +13,7 @@ export function renderHeadTags(head) {
   if (description) t.push(`<meta name="description" content="${esc(description)}" />`);
   if (canonical) t.push(`<link rel="canonical" href="${esc(canonical)}" />`);
   if (robots) t.push(`<meta name="robots" content="${esc(robots)}" />`);
-  t.push(`<meta property="og:site_name" content="WebLaunchPro" />`);
+  t.push(`<meta property="og:site_name" content="WebLaunch-Pro" />`);
   t.push(`<meta property="og:locale" content="en_IN" />`);
   if (ogType) t.push(`<meta property="og:type" content="${esc(ogType)}" />`);
   if (title) t.push(`<meta property="og:title" content="${esc(title)}" />`);

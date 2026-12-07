@@ -1,109 +1,187 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  ShieldCheck, 
-  Code, 
-  Sparkles, 
-  Users, 
-  ArrowRight, 
-  CheckCircle2, 
-  Server, 
-  Clock, 
-  HeartHandshake, 
-  Globe 
+import {
+  ArrowRight,
+  MapPin,
+  GraduationCap,
+  UserCheck,
+  ShieldCheck,
+  Award,
+  ExternalLink,
+  Phone
 } from 'lucide-react';
 import SeoMeta from '../components/SeoMeta';
 import ParticleWarp3DMotion from '../components/ParticleWarp3DMotion';
 import { SITE_URL } from '../config/site';
+import { PROFILE, SKILLS } from '../config/portfolio';
 
-export default function AboutPage() {
-  const values = [
-    {
-      title: 'Obsessive Quality',
-      desc: 'We write clean, semantic code that adheres to W3C standards, prioritizes Core Web Vitals, and guarantees high accessibility across all viewports.'
-    },
-    {
-      title: 'Zero Hidden Costs',
-      desc: 'All our pricing tiers feature itemized line items. We believe honest partnerships are built on transparent quotations without surprise maintenance fees.'
-    },
-    {
-      title: 'Modern Architecture',
-      desc: 'We eschew heavy, sluggish page builders in favor of lightweight PHP backends, PDO database security, and modular React components.'
-    },
-    {
-      title: 'Continuous Accountability',
-      desc: 'Our relationship does not terminate at deployment. We back every project with one year of technical support, scheduled backups, and direct phone help.'
-    }
-  ];
+// Certificate images: public/certificates/*.webp
+// BECIL ka certificate abhi image ke bina hai. Image dene par bas `image` add kar do (e.g. '/certificates/becil.webp').
+const CERTIFICATES = [
+  {
+    title: 'Web Page Designing and Development',
+    issuer: 'BECIL (Government of India)',
+    date: 'Feb – Apr 2025',
+    image: null
+  },
+  {
+    title: 'JavaScript – 1 Month Training (B Grade)',
+    issuer: 'Cybrom Technology Pvt. Ltd.',
+    date: '05 Nov 2025',
+    image: '/certificates/js.webp'
+  },
+  {
+    title: 'Python Full Stack Development – 6 Months',
+    issuer: 'Cybrom Technology Pvt. Ltd.',
+    date: '15 Feb 2026',
+    image: '/certificates/python.webp'
+  },
+  {
+    title: 'React – 1 Month Training (A Grade)',
+    issuer: 'Cybrom Technology Pvt. Ltd.',
+    date: '25 Mar 2026',
+    image: '/certificates/react.webp'
+  }
+];
+
+const WORKING_STYLE = [
+  {
+    title: 'You talk to the builder',
+    desc: 'No account managers or hand-offs. The person on your call is the person writing your code, so requirements do not get lost on the way.'
+  },
+  {
+    title: 'Itemised, honest quotes',
+    desc: 'Every proposal lists what is included: pages, features, domain, hosting, SSL and GST. Renewals are stated up front, not discovered later.'
+  },
+  {
+    title: 'Clear timelines',
+    desc: 'A standard 5-page business website usually takes 7 to 10 business days from sign-off to launch. Bigger builds get a written schedule before work starts.'
+  },
+  {
+    title: 'Mobile-first, clean code',
+    desc: 'Every layout is built and tested on phones first, with lightweight React code and fast-loading pages instead of heavy page builders.'
+  }
+];
+
+function FounderPhoto() {
+  const [failed, setFailed] = useState(false);
+  const initials = PROFILE.name.split(' ').map((w) => w[0]).join('').slice(0, 2);
+
+  if (failed) {
+    return (
+      <div
+        className="w-full h-[420px] flex items-center justify-center bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 text-white text-7xl font-extrabold tracking-tight"
+        aria-label={PROFILE.name}
+      >
+        {initials}
+      </div>
+    );
+  }
 
   return (
+    <img
+      src={PROFILE.photo}
+      alt={`${PROFILE.name}, founder of WebLaunch-Pro`}
+      width="800"
+      height="840"
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className="w-full h-[420px] object-cover object-top"
+    />
+  );
+}
+
+export default function AboutPage() {
+  return (
     <div>
-      <SeoMeta 
-        title="About Us - Web Design & Development Team | WebLaunchPro"
-        description="Learn about our engineering philosophy, design methodology, and commitment to delivering responsive, high-performance websites for growing businesses."
+      <SeoMeta
+        title="About WebLaunch-Pro | Founder-Led Web Studio, Bhopal"
+        description="WebLaunch-Pro is a founder-led web design and development studio in Bhopal. Meet Mohit Rahangdale and see his tech skills, certificates and working style."
         canonicalUrl="/about-us/"
         schemaJson={{
           "@context": "https://schema.org",
           "@type": "AboutPage",
-          "name": "About WebLaunchPro",
+          "name": "About WebLaunch-Pro",
           "url": SITE_URL + "/about-us/",
-          "description": "Specialists in website design and full-stack web development."
+          "description": "Founder-led website design and full-stack web development studio in Bhopal, Madhya Pradesh.",
+          "mainEntity": {
+            "@type": "Person",
+            "name": PROFILE.name,
+            "jobTitle": "Founder & Website Developer",
+            "url": SITE_URL + "/about-us/",
+            "address": { "@type": "PostalAddress", "addressLocality": "Bhopal", "addressRegion": "Madhya Pradesh", "addressCountry": "IN" },
+            "worksFor": { "@type": "Organization", "name": "WebLaunch-Pro", "url": SITE_URL }
+          }
         }}
       />
 
-      {/* Hero Banner */}
+      {/* Hero */}
       <section className="bg-gradient-to-b from-[#f8faff] to-white py-16 md:py-24 border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-600 bg-blue-50 px-3.5 py-1 rounded-full inline-block mb-4 border border-blue-100">
-            About Our Agency
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span className="text-xs font-bold uppercase tracking-widest text-blue-600 bg-blue-50 px-3.5 py-1 rounded-full inline-flex items-center gap-1.5 mb-4 border border-blue-100">
+            <MapPin className="w-3.5 h-3.5" />
+            <span>Founder-Led Studio · Bhopal, M.P.</span>
           </span>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-[#081c4e] tracking-tight leading-tight mb-6">
-            Dedicated to Crafting Impactful Web Experiences
+            A Founder-Led Web Studio Where You Work Directly With the Developer
           </h1>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            We are a team of passionate web designers and software engineers dedicated exclusively to website design and web development. We help ambitious companies establish commanding digital presences with fast, responsive, and secure websites.
+            WebLaunch-Pro is a small web design and development studio based in Bhopal. It is run by its founder, so the person who plans your website is the one who builds, launches and supports it.
           </p>
         </div>
       </section>
 
-      {/* Story & Philosophy */}
+      {/* Founder */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
+
             <div className="lg:col-span-6 space-y-6">
               <span className="text-xs font-bold uppercase tracking-widest text-blue-600">
-                Our Story & Vision
+                Meet the Founder
               </span>
               <h2 className="text-3xl font-extrabold text-[#081c4e] tracking-tight">
-                Engineering Websites That Drive Tangible Business Growth
+                {PROFILE.name}, Website Developer from Bhopal
               </h2>
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                Founded with a straightforward mission: eliminate the complexity, bloat, and broken promises common in web development. Too many businesses were left with sluggish websites they could not update or maintain.
+                I am a B.Tech Computer Science graduate from Bhopal, and I started WebLaunch-Pro to give small and growing businesses a website built with care instead of a template dropped onto a page builder.
               </p>
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                We chose a different path. By focusing strictly on website design and development, we master the fundamentals: sub-second load times, fluid responsiveness across any screen size, secure database foundations, and intuitive content management panels that give owners complete autonomy.
+                I build with React.js and Django, and I have shipped full-stack projects with login, role-based access and Razorpay payments, along with business websites like Mathura Mithai. You can see them on the <Link to="/portfolio/" className="text-blue-600 font-semibold hover:underline">portfolio page</Link>, or read my full profile on the <Link to="/mohit-rahangdale/" className="text-blue-600 font-semibold hover:underline">founder page</Link>.
               </p>
 
-              <div className="pt-2 grid grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                  <div className="text-2xl font-extrabold text-blue-600">100%</div>
-                  <div className="text-xs text-slate-600 font-semibold mt-0.5">Focus on Web Craft</div>
+              <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-3">
+                  <UserCheck className="w-5 h-5 text-blue-600 mt-0.5 shrink-0" />
+                  <div>
+                    <div className="text-sm font-extrabold text-[#081c4e]">Founder-led</div>
+                    <div className="text-xs text-slate-600 mt-0.5">One person owns your project end to end</div>
+                  </div>
                 </div>
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                  <div className="text-2xl font-extrabold text-emerald-600">24/7</div>
-                  <div className="text-xs text-slate-600 font-semibold mt-0.5">Free Support Helpline</div>
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-3">
+                  <MapPin className="w-5 h-5 text-emerald-600 mt-0.5 shrink-0" />
+                  <div>
+                    <div className="text-sm font-extrabold text-[#081c4e]">Based in Bhopal</div>
+                    <div className="text-xs text-slate-600 mt-0.5">Serving businesses across India</div>
+                  </div>
+                </div>
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-3 sm:col-span-2">
+                  <GraduationCap className="w-5 h-5 text-indigo-600 mt-0.5 shrink-0" />
+                  <div>
+                    <div className="text-sm font-extrabold text-[#081c4e]">B.Tech in Computer Science and Engineering</div>
+                    <div className="text-xs text-slate-600 mt-0.5">Radharaman Engineering College, Bhopal (2022 – 2026)</div>
+                  </div>
                 </div>
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-100">
-                <img 
-                  src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&auto=format&fit=crop&q=80" 
-                  alt="Team brainstorming web architecture"
-                  className="w-full h-[420px] object-cover"
-                />
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-100 bg-slate-100">
+                <FounderPhoto />
+                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#081c4e]/90 to-transparent p-5">
+                  <div className="text-white font-extrabold text-lg">{PROFILE.name}</div>
+                  <div className="text-blue-100 text-xs font-medium">Founder &amp; Website Developer · Bhopal</div>
+                </div>
               </div>
             </div>
 
@@ -111,24 +189,24 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Core Values */}
+      {/* Why founder-led */}
       <section className="py-20 bg-[#f8fafc] border-t border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-widest text-blue-600 bg-blue-50 px-3.5 py-1 rounded-full inline-block mb-3 border border-blue-100">
-              Guiding Principles
+              How I Work
             </span>
             <h2 className="text-3xl font-extrabold text-[#081c4e] tracking-tight mb-4">
-              Our Technical & Ethical Commitments
+              Why a Founder-Led Studio Is Good for Your Project
             </h2>
             <p className="text-slate-600 text-base">
-              The values that dictate how we architect code, communicate with clients, and support systems long after launch.
+              Fewer people between you and the code means faster answers, fewer misunderstandings and someone who is personally accountable for the result.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {values.map((v, i) => (
-              <div key={i} className="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition-all">
+            {WORKING_STYLE.map((v, i) => (
+              <div key={v.title} className="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition-all">
                 <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-5 font-bold">
                   0{i + 1}
                 </div>
@@ -140,25 +218,113 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* CTA Section with 3D Warp Motion */}
+      {/* Tech skills */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <span className="text-xs font-bold uppercase tracking-widest text-blue-600 bg-blue-50 px-3.5 py-1 rounded-full inline-block mb-3 border border-blue-100">
+              Tech Skills
+            </span>
+            <h2 className="text-3xl font-extrabold text-[#081c4e] tracking-tight mb-4">
+              The Tools Your Website Is Built With
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {SKILLS.map((group) => (
+              <div key={group.group} className="rounded-2xl border border-slate-200 p-6 bg-white shadow-sm">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-[#081c4e] mb-4">{group.group}</h3>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <span key={item} className="text-xs font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Certificates */}
+      <section className="py-20 bg-[#f8fafc] border-t border-b border-slate-200" id="certificates">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <span className="text-xs font-bold uppercase tracking-widest text-blue-600 bg-blue-50 px-3.5 py-1 rounded-full inline-block mb-3 border border-blue-100">
+              Certifications
+            </span>
+            <h2 className="text-3xl font-extrabold text-[#081c4e] tracking-tight mb-4">
+              Trained and Certified in Web Development
+            </h2>
+            <p className="text-slate-600 text-base">
+              Certificates from BECIL (Government of India) and Cybrom Technology, covering web design, JavaScript, React and Python full-stack development.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {CERTIFICATES.map((c) => (
+              <article key={c.title} className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                {c.image ? (
+                  <a href={c.image} target="_blank" rel="noopener noreferrer" className="block bg-slate-100 group" aria-label={`View ${c.title} certificate`}>
+                    <img
+                      src={c.image}
+                      alt={`${c.title} certificate of Mohit Rahangdale from ${c.issuer}`}
+                      width="1521"
+                      height="1075"
+                      loading="lazy"
+                      className="w-full h-auto group-hover:opacity-95 transition"
+                    />
+                  </a>
+                ) : (
+                  <div className="h-40 bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-500 flex items-center justify-center">
+                    <ShieldCheck className="w-14 h-14 text-white/80" />
+                  </div>
+                )}
+                <div className="p-5 flex items-start gap-3">
+                  <Award className="w-5 h-5 text-amber-500 mt-0.5 shrink-0" />
+                  <div className="flex-1">
+                    <h3 className="text-base font-bold text-[#081c4e]">{c.title}</h3>
+                    <p className="text-xs text-slate-600 mt-1">{c.issuer} · {c.date}</p>
+                  </div>
+                  {c.image && (
+                    <a href={c.image} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-700" aria-label="Open certificate in a new tab">
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
       <section className="py-20 bg-[#07132c] text-white text-center relative overflow-hidden border-t border-blue-900/40">
         <ParticleWarp3DMotion />
         <div className="max-w-4xl mx-auto px-4 space-y-6 relative z-10">
           <span className="text-xs font-bold uppercase tracking-widest text-cyan-300 bg-blue-950/80 px-4 py-1.5 rounded-full inline-block border border-cyan-500/30 backdrop-blur-md shadow-md">
             Start Your Journey
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white">Ready to Elevate Your Digital Presence?</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white">Let&apos;s Talk About Your Website</h2>
           <p className="text-slate-300 text-base max-w-xl mx-auto leading-relaxed">
-            Contact our engineering team today to review your project scope and receive an itemized proposal.
+            Tell me about your business and what you need. You will speak directly with the founder and receive an itemised proposal.
           </p>
-          <div className="pt-2">
-            <Link 
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
               to="/contact-us/"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-extrabold text-base shadow-lg shadow-cyan-500/25 transition hover:-translate-y-0.5"
             >
               <span>Schedule a Consultation</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
+            <a
+              href={PROFILE.phoneHref}
+              className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm backdrop-blur-md transition"
+            >
+              <Phone className="w-4 h-4 text-cyan-300" />
+              <span>{PROFILE.phone}</span>
+            </a>
           </div>
         </div>
       </section>

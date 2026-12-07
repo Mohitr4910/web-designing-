@@ -16,13 +16,13 @@ export default function ContactPage() {
   return (
     <div>
       <SeoMeta 
-        title="Contact Our Web Design & Development Team | WebLaunchPro"
+        title="Contact Our Web Design & Development Team | WebLaunch-Pro"
         description="Get in touch with our web development team for custom website consultations, quotations, or maintenance support."
         canonicalUrl="/contact-us/"
         schemaJson={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
-          "name": "Contact WebLaunchPro",
+          "name": "Contact WebLaunch-Pro",
           "url": SITE_URL + "/contact-us/",
           "description": "Contact info, phone number, and consultation booking for web design and development."
         }}

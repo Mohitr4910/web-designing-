@@ -38,7 +38,7 @@ export default function BlogListPage() {
   const activeTag = tagSlug ? (taxonomies.tags || []).find(t => t.slug === tagSlug) : null;
   const total = pagination.total;
   const firstTitle = posts[0]?.title;
-  const SUFFIX = ' | WebLaunchPro Blog';
+  const SUFFIX = ' | WebLaunch-Pro Blog';
 
   let activeTitle = 'Web Design & Web Development Insights';
   let activeDesc = 'In-depth engineering blueprints, responsive design principles, and e-commerce strategies from our core development team.';
@@ -50,7 +50,7 @@ export default function BlogListPage() {
   if (categorySlug) {
     const name = activeCategory?.name || prettify(categorySlug);
     activeTitle = `Category: ${name}`;
-    activeDesc = `${total} ${total === 1 ? 'article' : 'articles'} on ${name.toLowerCase()} from WebLaunchPro${firstTitle ? `, including "${firstTitle}"` : ''}. Practical guides for businesses building a website.`;
+    activeDesc = `${total} ${total === 1 ? 'article' : 'articles'} on ${name.toLowerCase()} from WebLaunch-Pro${firstTitle ? `, including "${firstTitle}"` : ''}. Practical guides for businesses building a website.`;
     seoTitleText = seoTitle(`${name} Articles & Guides`, SUFFIX);
     seoDescText = seoDescription(activeDesc, DESC_FILLERS);
     // Sirf "indexable" (2+ posts, unique set) category ko apna canonical milta hai, baaki /blog/ par consolidate
@@ -59,7 +59,7 @@ export default function BlogListPage() {
   } else if (tagSlug) {
     const name = activeTag?.name || prettify(tagSlug);
     activeTitle = `Tag: #${name}`;
-    activeDesc = `${total} ${total === 1 ? 'article' : 'articles'} tagged ${name} on the WebLaunchPro blog${firstTitle ? `, including "${firstTitle}"` : ''}. Web design and development guides.`;
+    activeDesc = `${total} ${total === 1 ? 'article' : 'articles'} tagged ${name} on the WebLaunch-Pro blog${firstTitle ? `, including "${firstTitle}"` : ''}. Web design and development guides.`;
     seoTitleText = seoTitle(`${name} - Web Development Articles`, SUFFIX);
     seoDescText = seoDescription(activeDesc, DESC_FILLERS);
     if (activeTag?.indexable) canonicalPath = `/blog/tag/${tagSlug}/`;
@@ -71,7 +71,7 @@ export default function BlogListPage() {
     seoDescText = seoDescription(activeDesc, DESC_FILLERS);
   } else if (searchQuery) {
     activeTitle = `Search Results for: "${searchQuery}"`;
-    seoTitleText = seoTitle('Search the WebLaunchPro Blog', '');
+    seoTitleText = seoTitle('Search the WebLaunch-Pro Blog', '');
     robots = 'noindex, follow'; // search results index nahi hone chahiye
   }
 

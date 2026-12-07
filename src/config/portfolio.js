@@ -35,7 +35,7 @@ export const HIGHLIGHTS = [
 export const STATS = [
   { value: '4', label: 'Projects Built' },
   { value: '2', label: 'Live Demos' },
-  { value: '3', label: 'Certifications' },
+  { value: '4', label: 'Certifications' },
   { value: '2026', label: 'B.Tech Graduate' },
 ];
 
@@ -67,39 +67,58 @@ export const EXPERIENCE = [
   },
 ];
 
+// Portfolio data. `concept: true` = personal / practice project (kisi client ke liye nahi bana) - site par "Concept project" label dikhta hai.
+// Agar koi project asli client ke liye bana hai to uska `concept` false kar do.
+// Screenshot: public/portfolio/<slug>.webp (1280x800 recommended). File na mile to placeholder dikhta hai.
 export const PROJECTS = [
   {
+    slug: 'mathura-mithai',
     title: 'Mathura Mithai Website',
     type: 'Business Website',
+    concept: true,
+    summary: 'A responsive website for a sweets shop, with a modern product showcase and an email-based enquiry form.',
     stack: ['React.js', 'Vercel'],
     demo: 'https://mathura-mithai.vercel.app/',
+    image: '/portfolio/mathura-mithai.webp',
     points: [
       'Responsive sweets business website with a modern UI and product showcase.',
       'Email-based enquiry feature; deployed on Vercel.',
     ],
   },
   {
+    slug: 'flight-booking',
     title: 'Flight Booking Web Application',
     type: 'Full-Stack Platform',
+    concept: true,
+    summary: 'A full-stack flight booking platform for searching flights, booking for passengers and managing airlines, with secure login and online payments.',
     stack: ['React.js', 'Django REST Framework', 'MySQL', 'JWT', 'Razorpay'],
     demo: 'https://make-my-trip-front-end-zwaz.vercel.app',
+    image: '/portfolio/flight-booking.webp',
     points: [
       'Full-stack platform for flight search, passenger booking and airline management.',
       'JWT authentication, role-based access (Admin, Airline, User) and Razorpay payments.',
     ],
   },
   {
+    slug: 'clinichub',
     title: 'ClinicHub – Doctor Appointment System',
     type: 'Web Application',
+    concept: true,
+    summary: 'A responsive appointment booking app where patients can sign up, log in and book appointments, with validated forms.',
     stack: ['React.js', 'Django', 'MySQL'],
     demo: null,
+    image: '/portfolio/clinichub.webp',
     points: ['Responsive appointment booking app with user sign-up, login and form validation.'],
   },
   {
+    slug: 'ecommerce-store',
     title: 'E-Commerce Web Application',
     type: 'Online Store',
+    concept: true,
+    summary: 'An online store with product filtering, email OTP verification, an admin panel for managing the catalogue and online payments.',
     stack: ['Django', 'SQLite', 'Razorpay', 'Cloudinary'],
     demo: null,
+    image: '/portfolio/ecommerce-store.webp',
     points: ['Online store with product filtering, email OTP verification, admin management and online payments.'],
   },
 ];
@@ -121,6 +140,7 @@ export const EDUCATION = [
 
 export const CERTIFICATIONS = [
   { title: 'Web Page Designing and Development', issuer: 'BECIL (Government of India)', date: 'Feb – Apr 2025' },
+  { title: 'JavaScript (1-Month Training, B Grade)', issuer: 'Cybrom Technology Pvt. Ltd.', date: 'Nov 2025' },
   { title: 'Python Full Stack Development (6-Month Training)', issuer: 'Cybrom Technology Pvt. Ltd.', date: 'Feb 2026' },
-  { title: 'React (1-Month Training)', issuer: 'Cybrom Technology Pvt. Ltd.', date: 'Mar 2026' },
+  { title: 'React (1-Month Training, A Grade)', issuer: 'Cybrom Technology Pvt. Ltd.', date: 'Mar 2026' },
 ];

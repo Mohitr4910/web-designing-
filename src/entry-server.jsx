@@ -53,8 +53,9 @@ export function getRoutes() {
     { url: '/', lastmod: SITE_LASTMOD },
     { url: '/about-us/', lastmod: SITE_LASTMOD },
     { url: '/services/', lastmod: SITE_LASTMOD },
-    { url: '/pricing/', lastmod: SITE_LASTMOD },
+    // Pricing page temporarily hidden (file pages/PricingPage.jsx kept). To restore: re-add { url: '/pricing/' } here + routes in App.jsx.
     { url: '/portfolio/', lastmod: SITE_LASTMOD },
+    { url: '/mohit-rahangdale/', lastmod: SITE_LASTMOD },
     { url: '/contact-us/', lastmod: SITE_LASTMOD },
     { url: '/blog/', lastmod: latestPost || SITE_LASTMOD },
     { url: '/privacy-policy/', lastmod: SITE_LASTMOD },

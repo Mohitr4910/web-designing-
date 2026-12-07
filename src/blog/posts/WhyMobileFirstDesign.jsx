@@ -860,7 +860,7 @@ export default function Post() {
           experience, and make it easier for customers to take action.
         </p>
         <p>
-          At <strong>WebLaunchPro</strong>, we believe that a successful website should not only look professional but
+          At <strong>WebLaunch-Pro</strong>, we believe that a successful website should not only look professional but
           also deliver a smooth experience across every device.
         </p>
         <p>
@@ -880,7 +880,7 @@ export default function Post() {
       ))}
 
       <div className="wl-cta">
-        <h3>Build a better mobile experience with WebLaunchPro.</h3>
+        <h3>Build a better mobile experience with WebLaunch-Pro.</h3>
         <div className="wl-btns">
           <a className="wl-btn p" href="/contact-us/">Get a Free Consultation</a>
           <a className="wl-btn s" href="https://wa.me/919302770758" target="_blank" rel="noopener noreferrer">

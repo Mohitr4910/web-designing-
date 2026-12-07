@@ -37,7 +37,7 @@ function cutAtWord(text, max) {
 }
 
 /**
- * "Title | WebLaunchPro" - agar suffix lagane se 60 se upar jaye to suffix hata deta hai,
+ * "Title | WebLaunch-Pro" - agar suffix lagane se 60 se upar jaye to suffix hata deta hai,
  * aur phir bhi lamba ho to word boundary par chhota karta hai.
  */
 export function seoTitle(base, suffix = ` | ${SITE_NAME}`) {

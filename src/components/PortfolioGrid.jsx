@@ -26,6 +26,11 @@ export default function PortfolioGrid({ initialProjects = null }) {
               <span className="text-[11px] font-bold uppercase tracking-widest text-white/90 bg-black/20 backdrop-blur-sm px-2.5 py-1 rounded-md">
                 {proj.type}
               </span>
+              {proj.concept && (
+                <span className="ml-2 text-[11px] font-bold uppercase tracking-widest text-amber-100 bg-amber-500/40 backdrop-blur-sm px-2.5 py-1 rounded-md">
+                  Concept project
+                </span>
+              )}
               <span className="absolute top-3 right-5 text-3xl font-black text-white/25 font-mono">0{i + 1}</span>
             </div>
 

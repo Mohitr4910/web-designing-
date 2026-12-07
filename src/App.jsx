@@ -4,8 +4,9 @@ import MainLayout from './layouts/MainLayout';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ServicesIndexPage from './pages/ServicesIndexPage';
-import PricingPage from './pages/PricingPage';
+// Pricing page temporarily hidden: file pages/PricingPage.jsx kept. To restore, re-import it and re-add the /pricing routes below.
 import PortfolioPage from './pages/PortfolioPage';
+import FounderPage from './pages/FounderPage';
 import ContactPage from './pages/ContactPage';
 import BlogListPage from './pages/BlogListPage';
 import BlogPostPage from './pages/BlogPostPage';
@@ -39,10 +40,10 @@ export default function App() {
           <Route path="services/" element={<ServicesIndexPage />} />
           <Route path="services/:serviceSlug" element={<ServiceDetailPage />} />
           <Route path="services/:serviceSlug/" element={<ServiceDetailPage />} />
-          <Route path="pricing" element={<PricingPage />} />
-          <Route path="pricing/" element={<PricingPage />} />
           <Route path="portfolio" element={<PortfolioPage />} />
           <Route path="portfolio/" element={<PortfolioPage />} />
+          <Route path="mohit-rahangdale" element={<FounderPage />} />
+          <Route path="mohit-rahangdale/" element={<FounderPage />} />
           <Route path="contact-us" element={<ContactPage />} />
           <Route path="contact-us/" element={<ContactPage />} />
 

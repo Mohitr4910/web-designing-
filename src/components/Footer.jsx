@@ -4,7 +4,6 @@ import { listServices, servicePath } from '../services/registry';
 import { 
   Phone, 
   Mail, 
-  Globe, 
   ShieldCheck, 
 } from 'lucide-react';
 
@@ -20,13 +19,22 @@ export default function Footer() {
           
           {/* Col 1: Brand & Bio */}
           <div className="lg:col-span-2 space-y-4">
-            <Link to="/" className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 via-blue-600 to-cyan-400 flex items-center justify-center text-white shadow-md">
-                <Globe className="w-6 h-6" />
+            <Link to="/" className="flex items-center gap-2.5 group">
+              <img
+                src="/favicon.webp"
+                alt="WebLaunch-Pro logo"
+                width="57"
+                height="44"
+                className="h-11 w-auto object-contain group-hover:scale-105 transition-transform"
+              />
+              <div>
+                <span className="text-xl font-extrabold tracking-tight text-white block leading-none">
+                  WebLaunch-<span className="text-blue-400">Pro</span>
+                </span>
+                <span className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold block mt-0.5">
+                  Web Design & Development
+                </span>
               </div>
-              <span className="text-xl font-extrabold tracking-tight text-white block">
-                mohit-<span className="text-blue-400">webdesigning</span>
-              </span>
             </Link>
             
             <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
@@ -70,8 +78,8 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-[13.5px]">
               <li><Link to="/services/" className="hover:text-blue-400 transition">All Services</Link></li>
-              <li><Link to="/pricing/" className="hover:text-blue-400 transition">Pricing Packages</Link></li>
-              <li><Link to="/portfolio/" className="hover:text-blue-400 transition">Client Portfolio</Link></li>
+              <li><Link to="/portfolio/" className="hover:text-blue-400 transition">Portfolio</Link></li>
+              <li><Link to="/mohit-rahangdale/" className="hover:text-blue-400 transition">Meet the Founder</Link></li>
               <li><Link to="/about-us/" className="hover:text-blue-400 transition">About Our Agency</Link></li>
               <li><Link to="/blog/" className="hover:text-blue-400 transition">Engineering Blog</Link></li>
               <li><Link to="/contact-us/" className="hover:text-blue-400 transition">Contact & Support</Link></li>
@@ -85,7 +93,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
           <div>
-            © {currentYear} Mohit Web Designing. All rights reserved.
+            © {currentYear} WebLaunch-Pro. All rights reserved.
           </div>
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1 text-slate-400">

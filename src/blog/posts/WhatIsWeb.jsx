@@ -847,7 +847,7 @@ export default function Post() {
         </p>
         <p>
           <strong>
-            If you are planning to build a professional website for your business, WebLaunchPro can help you understand
+            If you are planning to build a professional website for your business, WebLaunch-Pro can help you understand
             the right approach to website design and development.
           </strong>
         </p>
@@ -871,7 +871,7 @@ export default function Post() {
           difference.
         </p>
         <div className="wl-btns">
-          <a className="wl-btn p" href="/">Explore WebLaunchPro</a>
+          <a className="wl-btn p" href="/">Explore WebLaunch-Pro</a>
           <a className="wl-btn s" href="https://wa.me/919302770758" target="_blank" rel="noopener noreferrer">
             WhatsApp Us
           </a>

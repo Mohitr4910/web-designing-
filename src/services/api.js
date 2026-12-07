@@ -2,7 +2,7 @@
  * STATIC DATA SERVICE
  *
  * Is project me ab koi backend / PHP / MySQL nahi hai.
- *  - Services, pricing, FAQ, portfolio, testimonials: neeche is file me hi static data hai
+ *  - Services, pricing, FAQ: neeche is file me hi static data hai
  *  - Blog: src/blog/posts/*.jsx files se aata hai (src/blog/registry.js dekho)
  *  - Contact form: Web3Forms API se seedha aapke email par jata hai
  *
@@ -17,7 +17,7 @@ export const api = {
   getSettings: () => {
     return {
       settings: {
-        site_name: 'mohit-webdesigning',
+        site_name: 'WebLaunch-Pro',
         site_tagline: 'Creative Website Design and Professional Web Development',
         contact_phone: '+91 93027 70758',
         contact_whatsapp: '+91 93027 70758',
@@ -47,15 +47,6 @@ export const api = {
           icon_type: 'web-design',
           pastel_color: 'pastel-purple',
           sort_order: 1
-        },
-        {
-          id: 2,
-          title: '24*7 Free Support',
-          badge_note: '(Phone/Chat/Email)',
-          description: 'Round-the-clock technical assistance via dedicated phone helpline, instant live chat, and priority ticketing to guarantee business continuity.',
-          icon_type: 'support',
-          pastel_color: 'pastel-cyan',
-          sort_order: 2
         },
         {
           id: 3,
@@ -135,7 +126,6 @@ export const api = {
           { feature_text: 'Click-to-Call Phone Integration' },
           { feature_text: 'Direct WhatsApp Chat Button' },
           { feature_text: 'Interactive Inbound Inquiry Form' },
-          { feature_text: '1 Year of Technical Support & Backups with charges' },
           { feature_text: 'Annual Hosting Renewal @ ₹5,000/year' }
         ]
       },
@@ -363,52 +353,6 @@ export const api = {
     throw new Error('Service not found');
   },
 
-  getPortfolio: (category) => {
-    return [
-      {
-        id: 1, title: 'Mathura Mithai Wala — Cinematic Sweet Shop Website', slug: 'mathura-mithai-wala', category: 'business',
-        short_description: 'A premium scroll-driven cinematic website for an Indian mithai shop, with a frame-by-frame hero animation, a full sweets menu, a build-your-own gift box and WhatsApp ordering.',
-        featured_image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80',
-        technologies: ['React', 'Vite', 'GSAP', 'Lenis', 'CSS3'],
-        demo_url: 'https://mathura-mithai.vercel.app/', is_sample_badge: 1
-      },
-      {
-        id: 2, title: 'LuxeCart Boutique E-commerce', slug: 'luxecart-ecommerce', category: 'ecommerce',
-        short_description: 'A modern luxury retail storefront featuring instant filtering, dynamic product variations, Razorpay payment gateway, and automated invoices.',
-        featured_image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&auto=format&fit=crop&q=80',
-        technologies: ['React', 'PHP', 'MySQL', 'Razorpay', 'Tailwind CSS'],
-        demo_url: 'https://example.com/luxecart-demo', is_sample_badge: 1
-      },
-      {
-        id: 3, title: 'TechSphere SaaS Landing Page', slug: 'techsphere-saas-platform', category: 'website_design',
-        short_description: 'A conversion-optimized product landing page with interactive pricing calculators, feature comparisons, and fluid mobile micro-interactions.',
-        featured_image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80',
-        technologies: ['Figma', 'React', 'Framer Motion', 'CSS3'],
-        demo_url: 'https://example.com/techsphere-demo', is_sample_badge: 1
-      }
-    ];
-  },
-
-  getTestimonials: () => {
-    return [
-      {
-        id: 1, client_name: 'Rahul Banerjee', company_name: 'FinServe Solutions, Kolkata',
-        review_text: 'Mohit Web Designing completely redesigned our corporate financial portal. The new layout is intuitive, lightning fast on mobile, and has directly contributed to a 35% increase in online inquiries.',
-        avatar_url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80', rating: 5, is_verified: 1
-      },
-      {
-        id: 2, client_name: 'Pooja Sharma', company_name: 'Aura Retail Lifestyle, Mumbai',
-        review_text: 'Our multi-vendor e-commerce store was built on time and within our budget. The admin dashboard makes managing 500+ products and orders remarkably straightforward.',
-        avatar_url: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop&q=80', rating: 5, is_verified: 1
-      },
-      {
-        id: 3, client_name: 'Anand Kulkarni', company_name: 'Precision Engineering Works, Pune',
-        review_text: 'We were struggling with an outdated, sluggish website that did not render on smartphones. Mohit Web Designing rebuilt everything from the ground up. Our clients consistently praise how easy it is to find technical specifications now.',
-        avatar_url: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80', rating: 5, is_verified: 1
-      }
-    ];
-  },
-
   getFaqs: (category) => {
     return [
       {
@@ -428,8 +372,8 @@ export const api = {
         answer: 'Absolutely. Every website we engineer is 100% responsive. We test across actual iPhone, iPad, Android, laptop, and 4K desktop screens using fluid grids and modern CSS breakpoints to ensure flawless usability.'
       },
       {
-        id: 6, question: 'Why choose WebLaunchPro as a top website development company in India?',
-        answer: 'WebLaunchPro combines custom design, clean React, PHP and WordPress development, SEO-friendly structure, fast loading pages and direct phone or WhatsApp support. You work with one team from planning to launch and maintenance, and every project is built around your business goals rather than a generic template.'
+        id: 6, question: 'Why choose WebLaunch-Pro as a top website development company in India?',
+        answer: 'WebLaunch-Pro combines custom design, clean React, PHP and WordPress development, SEO-friendly structure, fast loading pages and direct phone or WhatsApp support. You work with one team from planning to launch and maintenance, and every project is built around your business goals rather than a generic template.'
       },
       {
         id: 7, question: 'Do you work with clients across India?',

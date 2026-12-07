@@ -11,7 +11,7 @@ export default function PricingPage() {
   return (
     <div>
       <SeoMeta 
-        title="Website & E-commerce Pricing Plans | WebLaunchPro"
+        title="Website & E-commerce Pricing Plans | WebLaunch-Pro"
         description="Affordable, clear website design and e-commerce development pricing packages with itemized features, 18% GST calculation, free SSL, and zero hidden fees."
         canonicalUrl="/pricing/"
         schemaJson={{
@@ -31,7 +31,7 @@ export default function PricingPage() {
             "priceCurrency": "INR",
             "availability": "https://schema.org/InStock",
             "url": SITE_URL + "/pricing/",
-            "itemOffered": { "@type": "Service", "name": name, "provider": { "@type": "Organization", "name": "WebLaunchPro", "url": SITE_URL } }
+            "itemOffered": { "@type": "Service", "name": name, "provider": { "@type": "Organization", "name": "WebLaunch-Pro", "url": SITE_URL } }
           }))
         }}
       />
