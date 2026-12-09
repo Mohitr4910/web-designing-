@@ -14,7 +14,7 @@ export const meta = {
   ],
   // FEATURED IMAGE: yaha apni featured image ka path lagao
   // (public folder me image rakho, naam me space ya special character mat rakho)
-  image: '/top-10-web-design-companies-in-india.webp',
+  image: '/Top 10 Web Design Companies in India.webp',
   readingTime: 8,
   metaTitle: 'Top 10 Web Design Companies in India (2026 List) | WebLaunch-Pro',
   metaDescription:
