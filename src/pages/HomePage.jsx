@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Sparkles,
   CheckCircle2,
-  ShieldCheck,
   Zap,
   Phone
 } from 'lucide-react';
@@ -12,7 +11,8 @@ import KeyFeaturesSection from '../components/KeyFeaturesSection';
 import ServiceCard from '../components/ServiceCard';
 import PortfolioGrid from '../components/PortfolioGrid';
 import FaqAccordion from '../components/FaqAccordion';
-import Developer3DMotionBackground from '../components/Developer3DMotionBackground';
+import ResponsiveShowcase from '../components/ResponsiveShowcase/ResponsiveShowcase';
+import heroBg from '../components/ResponsiveShowcase/assets/background.webp';
 import CyberMatrix3DMotion from '../components/CyberMatrix3DMotion';
 import ParticleWarp3DMotion from '../components/ParticleWarp3DMotion';
 import BlogCard from '../components/BlogCard';
@@ -142,29 +142,53 @@ export default function HomePage() {
       />
 
       {/* B. Hero Section */}
-      <section className="relative overflow-hidden bg-[#060f24] text-white pt-14 pb-20 md:pt-24 md:pb-32 border-b border-blue-900/40">
-        <Developer3DMotionBackground />
+      <section className="relative overflow-hidden bg-[#1a0a3a] text-white border-b border-indigo-900/40">
+        <img
+          src={heroBg}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+        />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10 py-14 md:py-20 lg:py-24 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
 
             {/* Left Content */}
-            <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-950/80 border border-cyan-400/30 text-cyan-300 text-xs font-semibold backdrop-blur-md shadow-lg shadow-cyan-500/10">
+            <div className="relative isolate lg:col-span-5 space-y-6 text-center lg:text-left">
+              {/* halka black shadow, sirf text ke peeche */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-x-6 -inset-y-10 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.38),transparent_70%)]"
+              />
+
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-950/70 border border-cyan-400/30 text-cyan-300 text-xs font-semibold backdrop-blur-md shadow-lg shadow-cyan-500/10">
                 <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
                 <span>Website Design & Full-Stack Development Company</span>
               </div>
 
               {/* Only ONE H1 on the page */}
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
-                Top Website Development Company in India –{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-300">
-                  WebLaunch-Pro
-                </span>
-              </h1>
+              <h1
+  className="text-3xl sm:text-4xl lg:[font-size:clamp(1.6rem,2.7vw,2.6rem)] font-extrabold text-white tracking-tight leading-[1.15]"
+  style={{ filter: 'drop-shadow(0 2px 10px rgba(0,0,0,0.55))' }}
+>
+  Top Website{' '}
+  <br className="hidden lg:block" />
+  Development Company{' '}
+  <br className="hidden lg:block" />
+  {/* desktop par "in India – WebLaunch-Pro" hamesha ek hi line me */}
+  <span className="lg:whitespace-nowrap">
+    in India –{' '}
+    <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-300 whitespace-nowrap">
+      WebLaunch-Pro
+    </span>
+  </span>
+</h1>
 
-
-<p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              <p
+                className="text-sm sm:text-base xl:text-[1.05rem] text-slate-200 leading-relaxed max-w-2xl mx-auto lg:mx-0"
+                style={{ textShadow: '0 1px 8px rgba(0,0,0,0.6)' }}
+              >
                 WebLaunch-Pro is a{' '}
                 <strong className="text-white">top website development company in India</strong>{' '}
                 helping startups, small businesses and growing brands get found online. We deliver{' '}
@@ -174,12 +198,11 @@ export default function HomePage() {
                 with fast loading, mobile-friendly and search-engine-ready code, so your website brings in real enquiries.
               </p>
 
-
               {/* CTAs */}
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
                 <Link
                   to="/contact-us/"
-                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-extrabold text-base shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2 transition hover:-translate-y-0.5 hover:shadow-cyan-500/30"
+                  className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-extrabold text-base shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2 transition hover:-translate-y-0.5 hover:shadow-cyan-500/30"
                 >
                   <span>Get a Free Quote</span>
                   <ArrowRight className="w-4 h-4" />
@@ -187,14 +210,14 @@ export default function HomePage() {
 
                 <Link
                   to="/portfolio/"
-                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-base border border-white/20 backdrop-blur-md shadow-sm flex items-center justify-center gap-2 transition hover:-translate-y-0.5"
+                  className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-base border border-white/20 backdrop-blur-md shadow-sm flex items-center justify-center gap-2 transition hover:-translate-y-0.5"
                 >
                   <span>View Our Website Projects</span>
                 </Link>
               </div>
 
               {/* Trust Micro-Badges */}
-              <div className="pt-6 border-t border-blue-900/60 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-slate-300 font-medium">
+              <div className="pt-5 border-t border-white/10 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs text-slate-200 font-medium">
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-cyan-400" />
                   <span>100% Mobile Responsive</span>
@@ -210,65 +233,9 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Graphic Mockup */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative mx-auto max-w-md lg:max-w-none">
-
-                <div className="relative bg-slate-900/85 backdrop-blur-xl rounded-2xl p-6 shadow-2xl border border-cyan-500/30 z-10 shadow-cyan-950/50">
-                  <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-4">
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 rounded-full bg-red-400/90 shadow-sm shadow-red-500/50"></div>
-                      <div className="w-3 h-3 rounded-full bg-amber-400/90 shadow-sm shadow-amber-500/50"></div>
-                      <div className="w-3 h-3 rounded-full bg-emerald-400/90 shadow-sm shadow-emerald-500/50"></div>
-                    </div>
-                    <span className="text-[11px] font-mono text-cyan-300/80 bg-blue-950/60 px-2.5 py-0.5 rounded border border-blue-800/60">
-                      weblaunchpro.in
-                    </span>
-                  </div>
-
-                  <div className="space-y-4">
-                    <div className="h-32 rounded-xl bg-gradient-to-tr from-blue-700 via-blue-600 to-cyan-500 p-4 text-white flex flex-col justify-between shadow-lg">
-                      <span className="text-xs uppercase tracking-wider font-semibold opacity-90">Custom Web Solutions</span>
-                      <div>
-                        <div className="text-lg font-bold">Fast-Loading Websites</div>
-                        <div className="text-xs text-blue-100">Optimised for Core Web Vitals & mobile screens</div>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/80">
-                        <div className="text-xs text-slate-400">Security</div>
-                        <div className="text-base font-bold text-emerald-400">SSL Secured</div>
-                      </div>
-                      <div className="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/80">
-                        <div className="text-xs text-slate-400">Responsive Ready</div>
-                        <div className="text-base font-bold text-cyan-400">100% Fluid</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="absolute -bottom-6 -left-6 bg-slate-900/95 backdrop-blur-xl rounded-xl p-4 shadow-xl border border-emerald-500/30 flex items-center gap-3 z-20">
-                  <div className="w-10 h-10 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold border border-emerald-500/30">
-                    <Zap className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-white">Fast Deployment</div>
-                    <div className="text-[11px] text-slate-400">7-10 Days Turnaround</div>
-                  </div>
-                </div>
-
-                <div className="absolute -top-6 -right-6 bg-slate-900/95 backdrop-blur-xl rounded-xl p-4 shadow-xl border border-blue-500/30 flex items-center gap-3 z-20">
-                  <div className="w-10 h-10 rounded-lg bg-blue-500/20 text-cyan-300 flex items-center justify-center font-bold border border-blue-500/30">
-                    <ShieldCheck className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-white">1 Year Support</div>
-                    <div className="text-[11px] text-slate-400">Direct Phone & Chat</div>
-                  </div>
-                </div>
-
-              </div>
+            {/* Right: animated device showcase (devices only, kata hua stage) */}
+            <div className="lg:col-span-7 relative">
+              <ResponsiveShowcase bare />
             </div>
 
           </div>

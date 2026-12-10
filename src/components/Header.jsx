@@ -21,6 +21,13 @@ import { listServices, servicePath } from '../services/registry';
   const [servicesDropdown, setServicesDropdown] = useState(false);
   const location = useLocation();
 
+  // Home page par header hero ke upar transparent glass hota hai, baaki pages par pehle jaisa white.
+  const isHome = location.pathname === '/';
+  const hov = isHome ? 'hover:text-cyan-300' : 'hover:text-blue-600';
+  const act = isHome ? 'text-cyan-300 font-semibold' : 'text-blue-600 font-semibold';
+  const dl = isHome ? 'text-white' : 'text-slate-800';
+  const ds = isHome ? 'text-slate-200' : 'text-slate-600';
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -36,9 +43,9 @@ import { listServices, servicePath } from '../services/registry';
   }, [location.pathname, location.hash]);
 
   return (
-    <header className="w-full z-50 sticky top-0 transition-all duration-200">
+    <header className={`w-full z-50 ${isHome ? 'fixed top-0 inset-x-0' : 'sticky top-0'} transition-all duration-200`}>
       {/* Top Bar with hotline */}
-      <div className="bg-[#081c4e] text-slate-300 text-xs py-2 px-4 sm:px-8 border-b border-blue-900/40">
+      <div className={`text-xs py-2 px-4 sm:px-8 border-b ${isHome ? 'bg-black/25 backdrop-blur-md text-slate-200 border-white/10' : 'bg-[#081c4e] text-slate-300 border-blue-900/40'}`}>
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
           <div className="flex items-center gap-6">
             <a href="tel:+919302770758" className="flex items-center gap-1.5 hover:text-white transition">
@@ -66,9 +73,15 @@ import { listServices, servicePath } from '../services/registry';
       </div>
 
       {/* Main Navbar */}
-      <nav className={`w-full transition-all duration-200 ${
-        isScrolled ? 'bg-white shadow-md py-3.5' : 'bg-white/95 backdrop-blur-md py-4'
-      } border-b border-slate-100`}>
+      <nav className={`w-full transition-all duration-200 border-b ${
+        isHome
+          ? isScrolled
+            ? 'bg-[#0f0a33]/70 backdrop-blur-xl shadow-lg shadow-black/30 border-white/15 py-3.5'
+            : 'bg-white/[0.06] backdrop-blur-xl border-white/15 py-4'
+          : isScrolled
+            ? 'bg-white shadow-md border-slate-100 py-3.5'
+            : 'bg-white/95 backdrop-blur-md border-slate-100 py-4'
+      }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-8 flex justify-between items-center">
           
           {/* Logo */}
@@ -81,21 +94,21 @@ import { listServices, servicePath } from '../services/registry';
               className="h-11 w-auto object-contain group-hover:scale-105 transition-transform"
             />
             <div>
-              <span className="text-xl font-extrabold tracking-tight text-[#081c4e] block leading-none">
-                WebLaunch-<span className="text-blue-600">Pro</span>
+              <span className={`text-xl font-extrabold tracking-tight block leading-none ${isHome ? 'text-white' : 'text-[#081c4e]'}`}>
+                WebLaunch-<span className={isHome ? 'text-blue-400' : 'text-blue-600'}>Pro</span>
               </span>
-              <span className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold block mt-0.5">
+              <span className={`text-[10px] uppercase tracking-wider font-semibold block mt-0.5 ${isHome ? 'text-slate-300' : 'text-slate-500'}`}>
                 Web Design & Development
               </span>
             </div>
           </Link>
 
           {/* Desktop Nav Items */}
-          <div className="hidden lg:flex items-center gap-7 text-[14.5px] font-medium text-slate-700">
-            <Link to="/" className={`hover:text-blue-600 transition ${location.pathname === '/' ? 'text-blue-600 font-semibold' : ''}`}>
+          <div className={`hidden lg:flex items-center gap-7 text-[14.5px] font-medium ${isHome ? 'text-slate-100' : 'text-slate-700'}`}>
+            <Link to="/" className={`${hov} transition ${location.pathname === '/' ? act : ''}`}>
               Home
             </Link>
-            <Link to="/about-us/" className={`hover:text-blue-600 transition ${location.pathname === '/about-us/' ? 'text-blue-600 font-semibold' : ''}`}>
+            <Link to="/about-us/" className={`${hov} transition ${location.pathname === '/about-us/' ? act : ''}`}>
               About Us
             </Link>
 
@@ -107,8 +120,8 @@ import { listServices, servicePath } from '../services/registry';
             >
               <Link 
                 to="/services/" 
-                className={`flex items-center gap-1 hover:text-blue-600 transition ${
-                  location.pathname.startsWith('/services') ? 'text-blue-600 font-semibold' : ''
+                className={`flex items-center gap-1 ${hov} transition ${
+                  location.pathname.startsWith('/services') ? act : ''
                 }`}
               >
                 <span>Services</span>
@@ -116,7 +129,7 @@ import { listServices, servicePath } from '../services/registry';
               </Link>
 
               {servicesDropdown && (
-                <div className="absolute top-full left-0 w-72 bg-white rounded-xl shadow-xl border border-slate-100 p-3 animate-fadeIn">
+                <div className="absolute top-full left-0 w-72 text-slate-700 bg-white rounded-xl shadow-xl border border-slate-100 p-3 animate-fadeIn">
                   {/* Services src/services/items/*.jsx se auto aati hain - sab ek hi list me */}
                   <div className="max-h-[70vh] overflow-y-auto">
                     {listServices().map(sv => (
@@ -144,13 +157,13 @@ import { listServices, servicePath } from '../services/registry';
               )}
             </div>
 
-            <Link to="/portfolio/" className={`hover:text-blue-600 transition ${location.pathname === '/portfolio/' ? 'text-blue-600 font-semibold' : ''}`}>
+            <Link to="/portfolio/" className={`${hov} transition ${location.pathname === '/portfolio/' ? act : ''}`}>
               Portfolio
             </Link>
-            <Link to="/blog/" className={`hover:text-blue-600 transition ${location.pathname.startsWith('/blog') ? 'text-blue-600 font-semibold' : ''}`}>
+            <Link to="/blog/" className={`${hov} transition ${location.pathname.startsWith('/blog') ? act : ''}`}>
               Blog
             </Link>
-            <Link to="/contact-us/" className={`hover:text-blue-600 transition ${location.pathname === '/contact-us/' ? 'text-blue-600 font-semibold' : ''}`}>
+            <Link to="/contact-us/" className={`${hov} transition ${location.pathname === '/contact-us/' ? act : ''}`}>
               Contact
             </Link>
           </div>
@@ -170,7 +183,7 @@ import { listServices, servicePath } from '../services/registry';
           <div className="lg:hidden flex items-center">
             <button 
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-slate-700 hover:text-blue-600 focus:outline-none"
+              className={`p-2 focus:outline-none ${isHome ? 'text-white hover:text-cyan-300' : 'text-slate-700 hover:text-blue-600'}`}
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -180,26 +193,26 @@ import { listServices, servicePath } from '../services/registry';
 
         {/* Mobile Slide-down Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-white border-t border-slate-100 px-6 py-6 space-y-4 max-h-[85vh] overflow-y-auto shadow-2xl">
-            <Link to="/" className="block py-2 text-slate-800 font-medium">Home</Link>
-            <Link to="/about-us/" className="block py-2 text-slate-800 font-medium">About Us</Link>
+          <div className={`lg:hidden border-t px-6 py-6 space-y-4 max-h-[85vh] overflow-y-auto shadow-2xl ${isHome ? 'bg-[#0d0a2e]/90 backdrop-blur-xl border-white/10' : 'bg-white border-slate-100'}`}>
+            <Link to="/" className={`block py-2 ${dl} font-medium`}>Home</Link>
+            <Link to="/about-us/" className={`block py-2 ${dl} font-medium`}>About Us</Link>
             
-            <div className="border-t border-slate-100 pt-3">
+            <div className={`border-t pt-3 ${isHome ? "border-white/10" : "border-slate-100"}`}>
               <span className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
                 Services
               </span>
-              <div className="pl-3 space-y-1 text-sm text-slate-600">
+              <div className={`pl-3 space-y-1 text-sm ${ds}`}>
                 {listServices().map(sv => (
                   <Link key={sv.slug} to={servicePath(sv.slug)} className="block py-1.5">{sv.title}</Link>
                 ))}
-                <Link to="/services/" className="block py-1 text-blue-600 font-semibold">View All Services →</Link>
+                <Link to="/services/" className={`block py-1 font-semibold ${isHome ? 'text-cyan-300' : 'text-blue-600'}`}>View All Services →</Link>
               </div>
             </div>
 
-            <div className="border-t border-slate-100 pt-3 space-y-2">
-              <Link to="/portfolio/" className="block py-1 text-slate-800 font-medium">Portfolio Showcase</Link>
-              <Link to="/blog/" className="block py-1 text-slate-800 font-medium">Engineering Blog</Link>
-              <Link to="/contact-us/" className="block py-1 text-slate-800 font-medium">Contact Us</Link>
+            <div className={`border-t pt-3 space-y-2 ${isHome ? "border-white/10" : "border-slate-100"}`}>
+              <Link to="/portfolio/" className={`block py-1 ${dl} font-medium`}>Portfolio Showcase</Link>
+              <Link to="/blog/" className={`block py-1 ${dl} font-medium`}>Engineering Blog</Link>
+              <Link to="/contact-us/" className={`block py-1 ${dl} font-medium`}>Contact Us</Link>
             </div>
 
             <div className="pt-4">

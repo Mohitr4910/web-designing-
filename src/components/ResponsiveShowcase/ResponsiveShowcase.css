@@ -1,0 +1,152 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap");
+
+.wls {
+  --wls-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1); /* overshoot = popup feel */
+  width: 100%;
+  background: #1a0a3a;
+  overflow: hidden;
+}
+
+.wls__stage {
+  position: relative;
+  width: 100%;
+  max-width: 1827px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.wls__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* left side ke liye slot (heading etc.) */
+.wls__left {
+  position: absolute;
+  left: 4.5%;
+  top: 0;
+  bottom: 0;
+  width: 30%;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #fff;
+}
+
+/* devices ke neeche neon glow */
+.wls__glow {
+  position: absolute;
+  left: 52%;
+  top: 62%;
+  width: 46%;
+  height: 22%;
+  background: radial-gradient(closest-side, rgba(70, 40, 255, 0.55), transparent);
+  filter: blur(18px);
+  opacity: 0;
+  z-index: 0;
+  transform: scale(0.6);
+}
+
+/* bare: hero ke andar, transparent (page ka apna background dikhe) */
+.wls--bare { background: transparent; }
+.wls--bare .wls__stage { max-width: none; }
+
+/* ---------- Items (popup) ---------- */
+.wls__item {
+  position: absolute;
+  opacity: 0;
+  transform: translate(var(--dx), var(--dy)) scale(0.2);
+  transform-origin: 50% 60%;
+  cursor: pointer;
+  filter: drop-shadow(0 18px 28px rgba(10, 0, 60, 0.45));
+  will-change: transform, opacity;
+}
+.wls__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.wls--run .wls__item {
+  animation: wls-pop 0.75s var(--wls-ease-pop) var(--delay) forwards;
+}
+.wls--run .wls__glow {
+  animation: wls-glow 1.2s ease-out 0.5s forwards;
+}
+
+@keyframes wls-pop {
+  0%   { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+  35%  { opacity: 1; }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+@keyframes wls-glow {
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- Handwritten labels ---------- */
+.wls__labels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 7;
+  pointer-events: none;
+}
+.wls__label {
+  opacity: 0;
+}
+.wls__label text {
+  font-family: "Caveat", "Segoe Print", cursive;
+  font-size: 40px;
+  fill: #e9e3ff;
+}
+.wls__arrow {
+  fill: none;
+  stroke: #8b5cf6;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.wls--run .wls__label {
+  animation: wls-label-in 0.4s ease-out var(--delay) forwards;
+}
+.wls--run .wls__arrow {
+  animation: wls-draw 0.5s ease-out calc(var(--delay) + 0.25s) forwards;
+}
+.wls--run .wls__arrow--head {
+  animation-delay: calc(var(--delay) + 0.6s);
+  animation-duration: 0.25s;
+}
+
+@keyframes wls-label-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes wls-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* motion kam chahne wale users ke liye sab seedha dikhe */
+@media (prefers-reduced-motion: reduce) {
+  .wls__item,
+  .wls__glow,
+  .wls__label {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .wls__arrow {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
