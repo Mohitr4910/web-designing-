@@ -1,0 +1,12 @@
+.laser-flow-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.laser-flow-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

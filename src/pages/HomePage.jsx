@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import ParticleHeading from '../components/ParticleHeading';
 import {
   ArrowRight,
   Sparkles,
@@ -168,7 +169,10 @@ export default function HomePage() {
               </div>
 
               {/* Only ONE H1 on the page */}
-              <h1
+             <ParticleHeading
+  as="h1"
+  gatherDuration={2300}
+  particleColor="#3b82f6"
   className="text-3xl sm:text-4xl lg:[font-size:clamp(1.6rem,2.7vw,2.6rem)] font-extrabold text-white tracking-tight leading-[1.15]"
   style={{ filter: 'drop-shadow(0 2px 10px rgba(0,0,0,0.55))' }}
 >
@@ -176,15 +180,13 @@ export default function HomePage() {
   <br className="hidden lg:block" />
   Development Company{' '}
   <br className="hidden lg:block" />
-  {/* desktop par "in India – WebLaunch-Pro" hamesha ek hi line me */}
   <span className="lg:whitespace-nowrap">
     in India –{' '}
     <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-300 whitespace-nowrap">
       WebLaunch-Pro
     </span>
   </span>
-</h1>
-
+</ParticleHeading>
               <p
                 className="text-sm sm:text-base xl:text-[1.05rem] text-slate-200 leading-relaxed max-w-2xl mx-auto lg:mx-0"
                 style={{ textShadow: '0 1px 8px rgba(0,0,0,0.6)' }}
