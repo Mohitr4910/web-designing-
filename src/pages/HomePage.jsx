@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import ParticleHeading from '../components/ParticleHeading';
 import {
@@ -6,7 +6,10 @@ import {
   Sparkles,
   CheckCircle2,
   Zap,
-  Phone
+  Phone,
+  Palette,
+  Code2,
+  ShieldCheck
 } from 'lucide-react';
 import KeyFeaturesSection from '../components/KeyFeaturesSection';
 import ServiceCard from '../components/ServiceCard';
@@ -14,6 +17,7 @@ import PortfolioGrid from '../components/PortfolioGrid';
 import FaqAccordion from '../components/FaqAccordion';
 import ResponsiveShowcase from '../components/ResponsiveShowcase/ResponsiveShowcase';
 import heroBg from '../components/ResponsiveShowcase/assets/background.webp';
+import tabletImg from '../components/ResponsiveShowcase/assets/tablet.webp';
 import CyberMatrix3DMotion from '../components/CyberMatrix3DMotion';
 import ParticleWarp3DMotion from '../components/ParticleWarp3DMotion';
 import BlogCard from '../components/BlogCard';
@@ -30,7 +34,254 @@ const POPPINS_CSS = `
 .home-poppins .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 `;
 
+// Hero ka tablet scroll karte hi ped se patte ki tarah jhoolta hua About section me aake land hota hai.
+const ABOUT_FLIGHT_CSS = `
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@600;700;800&display=swap');
+
+/* ---- About content: font (heading Sora, body DM Sans) ---- */
+.home-poppins .about-copy, .home-poppins .about-copy * { font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; }
+.home-poppins .about-copy .about-h, .home-poppins .about-copy .about-h * { font-family: 'Sora', 'DM Sans', ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.02em; }
+
+/* ---- About content: scroll reveal (JS .about-anim lagata hai, bina JS ke sab dikhta rahe) ---- */
+.about-anim .about-rise {
+  opacity: 0; transform: translateY(26px);
+  transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.about-anim .about-rise--card { transform: translate(34px, 18px) scale(.97); }
+.about-anim.about-in .about-rise { opacity: 1; transform: none; }
+
+/* heading ke neeche rang bharti line */
+.about-h-line { display: block; height: 4px; width: 0; border-radius: 4px; margin-top: 14px;
+  background: linear-gradient(90deg, #2563eb, #06b6d4, #8b5cf6); transition: width 1s cubic-bezier(.22,1,.36,1) .5s; }
+.about-in .about-h-line, .about-copy:not(.about-anim) .about-h-line { width: 84px; }
+
+/* ---- Cards + prints ---- */
+.about-card {
+  --c: #2563eb; --c2: #06b6d4;
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: 12px 14px; border-radius: 14px;
+  background: #fff; border: 1px solid rgb(226 232 240);
+  box-shadow: 0 1px 2px rgba(8,28,78,.05);
+}
+.about-card::before {            /* upar ki rangeen patti */
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--c), var(--c2)); transform-origin: left; transform: scaleX(.35);
+  transition: transform .5s cubic-bezier(.22,1,.36,1);
+}
+.about-card::after {             /* PRINT (pattern) – corner me, fade hota hua */
+  content: ''; position: absolute; right: -6px; top: -6px; width: 120px; height: 120px; z-index: -1;
+  background-image: var(--print); background-size: var(--print-size, 14px 14px);
+  color: var(--c); opacity: .6;
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 0%, transparent 70%);
+          mask-image: radial-gradient(circle at 100% 0%, #000 0%, transparent 70%);
+  transition: opacity .4s, transform .6s cubic-bezier(.22,1,.36,1);
+}
+.about-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 40%, white);
+  box-shadow: 0 18px 40px -16px color-mix(in srgb, var(--c) 45%, transparent); }
+.about-card:hover::before { transform: scaleX(1); }
+.about-card:hover::after { opacity: .85; transform: scale(1.08) rotate(3deg); }
+.about-card { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s, border-color .35s; }
+.about-card__num {               /* bada halka number */
+  position: absolute; right: 14px; bottom: -10px; font-family: 'Sora', sans-serif !important;
+  font-weight: 800; font-size: 48px; line-height: 1; color: var(--c); opacity: .1; pointer-events: none;
+}
+.about-card__icon {
+  display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 10px; margin-bottom: 8px;
+  color: #fff; background: linear-gradient(135deg, var(--c), var(--c2));
+  box-shadow: 0 8px 18px -8px var(--c); transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+}
+.about-card:hover .about-card__icon { transform: rotate(-8deg) scale(1.1); }
+
+.about-anim.about-in .about-card:hover { transform: translateY(-4px); transition-delay: 0ms; transition-duration: .35s; }
+
+/* 4 alag prints */
+.about-card--1 { --c: #2563eb; --c2: #38bdf8;
+  --print: radial-gradient(currentColor 1.6px, transparent 1.8px); --print-size: 14px 14px; }                      /* dots */
+.about-card--2 { --c: #7c3aed; --c2: #ec4899;
+  --print: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 11px); --print-size: auto; }      /* tirchhi lines */
+.about-card--3 { --c: #0891b2; --c2: #22d3ee;
+  --print: repeating-radial-gradient(circle at 100% 0, transparent 0 9px, currentColor 9px 10.5px); --print-size: auto; } /* circles */
+.about-card--4 { --c: #059669; --c2: #84cc16;
+  --print: linear-gradient(currentColor 1.4px, transparent 1.4px), linear-gradient(90deg, currentColor 1.4px, transparent 1.4px); --print-size: 16px 16px; } /* grid */
+
+/* chips */
+.about-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  color: #0f2a6b; background: #fff; border: 1px solid rgb(219 234 254); box-shadow: 0 2px 8px -4px rgba(37,99,235,.35); }
+
+@media (prefers-reduced-motion: reduce) {
+  .about-anim .about-rise { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .about-h-line { width: 84px !important; transition: none !important; }
+}
+
+/* ---- Hero -> About wavy divider (static): left se neeche, right ki taraf upar uthti hui layered wave ---- */
+.hero-wave { position: absolute; left: 0; right: 0; bottom: -2.5vw; height: clamp(110px, 15vw, 260px); z-index: 5; pointer-events: none; line-height: 0; }
+.hero-wave svg { display: block; width: 100%; height: 100%; }
+
+.about-flier {
+  position: fixed; left: 0; top: 0; z-index: 40;
+  pointer-events: none; user-select: none;
+  visibility: hidden; will-change: transform; transform-origin: 50% 50%;
+  filter: drop-shadow(0 18px 28px rgba(10, 0, 60, 0.35));
+}
+.about-tablet { filter: drop-shadow(0 24px 34px rgba(10, 0, 60, 0.35)); }
+.about-tablet--landed { animation: about-tablet-float 5s ease-in-out infinite; }
+@keyframes about-tablet-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@media (max-width: 1023px) { .about-flier { display: none; } }
+@media (prefers-reduced-motion: reduce) { .about-tablet--landed { animation: none; } }
+`;
+
+// element ki page-position (transform se unaffected)
+function pageBox(el) {
+  let x = 0, y = 0, n = el;
+  while (n) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+  return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+}
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
 export default function HomePage() {
+  const flierRef = useRef(null);   // fixed "udta hua" tablet
+  const slotRef = useRef(null);    // About section me landing jagah
+  const slotImgRef = useRef(null); // landing ke baad dikhne wala tablet
+  const copyRef = useRef(null);    // About ka text (scroll reveal)
+
+  useEffect(() => {
+    const el = copyRef.current;
+    if (!el) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof IntersectionObserver === 'undefined') return undefined;
+    el.classList.add('about-anim');
+    const io = new IntersectionObserver(
+      ([en]) => { if (en.isIntersecting) { el.classList.add('about-in'); io.disconnect(); } },
+      { threshold: 0.15 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const flier = flierRef.current;
+    const slot = slotRef.current;
+    const slotImg = slotImgRef.current;
+    if (!flier || !slot || !slotImg) return undefined;
+
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let raf = 0;
+    let cur = null; // smooth chalne ke liye abhi ka progress
+
+    const setHero = (visible) => {
+      const t = document.querySelector('.wls__item--tablet');
+      if (t) t.style.visibility = visible ? '' : 'hidden';
+      document.querySelectorAll('.wls__label').forEach((g) => {
+        if (g.textContent.trim() === 'Tablet') g.style.visibility = visible ? '' : 'hidden';
+      });
+    };
+
+    const update = () => {
+      raf = 0;
+      const heroTablet = document.querySelector('.wls__item--tablet');
+
+      // mobile / reduced-motion: koi flight nahi, tablet About me seedha dikhe
+      if (!heroTablet || !desktop.matches || reduce.matches) {
+        flier.style.visibility = 'hidden';
+        setHero(true);
+        slotImg.style.opacity = '';
+        slotImg.classList.add('about-tablet--landed');
+        return;
+      }
+
+      const sy = window.scrollY || window.pageYOffset || 0;
+      const sx = window.scrollX || window.pageXOffset || 0;
+      const vh = window.innerHeight;
+      const S = pageBox(heroTablet);
+      const T = pageBox(slot);
+      if (!S.w || !T.w) return;
+
+      const sCx = S.x + S.w / 2, sCy = S.y + S.h / 2;
+      const tCx = T.x + T.w / 2, tCy = T.y + T.h / 2;
+
+      // scroll 24px se shuru; landing jagah screen me neeche se aate hi tablet pahunch jaye
+      const a = 24;
+      const b = Math.max(a + 250, tCy - vh * 0.75);  // thoda jaldi land ho
+      const target = clamp01((sy - a) / (b - a));
+      // scroll ke peeche halka inertia: wheel ke jhatkon me bhi tablet smoothly chale
+      if (cur === null) cur = target;
+      cur += (target - cur) * 0.16;
+      if (Math.abs(target - cur) < 0.0008) cur = target;
+      const p = cur;
+      if (cur !== target) raf = requestAnimationFrame(update);
+
+      if (p <= 0) {            // abhi hero me hi hai
+        flier.style.visibility = 'hidden';
+        setHero(true);
+        slotImg.style.opacity = '0';
+        slotImg.classList.remove('about-tablet--landed');
+        return;
+      }
+      if (p >= 1) {            // land ho gaya
+        flier.style.visibility = 'hidden';
+        setHero(false);
+        slotImg.style.opacity = '1';
+        slotImg.classList.add('about-tablet--landed');
+        return;
+      }
+
+      // ---- udaan: tablet apni jagah se neeche nikalta hai, table pe rakha hua (screen upar) dikhta hai,
+      //      phir bada hote hote seedha khada hoke landing jagah le leta hai ----
+      const sm = (t) => { const c = clamp01(t); return c * c * (3 - 2 * c); };
+      const u = p * p * p * (p * (p * 6 - 15) + 10);             // bahut smooth (smootherstep)
+      // raasta: hero se neeche nikal ke left ki taraf bada arc, aakhir me neeche utar ke landing jagah
+      const dx = sCx - tCx, dy = tCy - sCy;
+      const c1x = sCx - 0.55 * dx, c1y = sCy + 0.25 * dy;
+      const c2x = tCx + 0.05 * dx, c2y = tCy - 0.45 * dy;
+      const w0 = (1 - u) * (1 - u) * (1 - u), w1 = 3 * u * (1 - u) * (1 - u), w2 = 3 * u * u * (1 - u), w3 = u * u * u;
+      const cx = w0 * sCx + w1 * c1x + w2 * c2x + w3 * tCx;
+      const cy = w0 * sCy + w1 * c1y + w2 * c2y + w3 * tCy;
+      const s0 = S.w / T.w;                                      // landing size pe render, taki zoom me blur na ho
+      const shrink = sm(p / 0.18) * (1 - sm((p - 0.45) / 0.5)); // nikalte hi chhota (0 -> 1 -> 0)
+      const scale = (s0 + (1 - s0) * sm((p - 0.2) / 0.8)) * (1 - 0.65 * shrink); // phir screen badhti jaye
+      const lie = sm(p / 0.25) * (1 - sm((p - 0.7) / 0.3));      // 0 -> 1 (table pe let gaya) -> 0 (khada)
+      const tilt = sm(p / 0.22) * (1 - sm((p - 0.5) / 0.45));    // clockwise tilt, landing tak seedha
+      const rotX = 62 * lie;                                     // screen upar ki taraf
+      const rotZ = 30 * tilt;                                    // + = clockwise
+
+      flier.style.width = T.w + 'px';
+      flier.style.height = T.h + 'px';
+      flier.style.transform =
+        'translate3d(' + (cx - T.w / 2 - sx) + 'px,' + (cy - T.h / 2 - sy) + 'px,0) ' +
+        'perspective(1100px) rotateX(' + rotX + 'deg) rotateZ(' + rotZ + 'deg) ' +
+        'scale(' + scale + ')';
+      flier.style.visibility = 'visible';
+      setHero(false);
+      slotImg.style.opacity = '0';
+      slotImg.classList.remove('about-tablet--landed');
+    };
+
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule);
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(schedule) : null;
+    if (ro) ro.observe(document.body);
+    const t1 = setTimeout(schedule, 400);
+    const t2 = setTimeout(schedule, 1800);
+    schedule();
+
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('load', schedule);
+      if (ro) ro.disconnect();
+      clearTimeout(t1); clearTimeout(t2);
+      if (raf) cancelAnimationFrame(raf);
+      setHero(true);
+    };
+  }, []);
+
   const services = api.getServices().slice(0, 8);
   const recentPosts = api.getPosts({ limit: 3 }).posts || [];
 
@@ -79,11 +330,12 @@ export default function HomePage() {
     { title: 'Dedicated Post-Launch Support', desc: 'Technical support, backups and updates after launch so your website keeps running smoothly.' }
   ];
 
+  const aboutIcons = [Palette, Code2, Zap, ShieldCheck];
   const aboutHighlights = [
     { t: 'Human-Centered UI/UX', d: 'Clear visual hierarchy and layouts designed to keep visitors engaged and guide them to take action.' },
     { t: 'Modern Code Architecture', d: 'Clean PHP backends, secure database access and modular React components without unnecessary bloat.' },
-    { t: 'Performance Conscious', d: 'Fast page loading and optimised Core Web Vitals for better user experience and search visibility.' },
-    { t: 'Proactive Maintenance', d: 'Security updates, scheduled backups and direct phone or chat support after launch.' }
+    // { t: 'Performance Conscious', d: 'Fast page loading and optimised Core Web Vitals for better user experience and search visibility.' },
+    // { t: 'Proactive Maintenance', d: 'Security updates, scheduled backups and direct phone or chat support after launch.' }
   ];
 
   const pageTitle = 'Top Website Development Company in India | WebLaunch-Pro';
@@ -93,6 +345,17 @@ export default function HomePage() {
   return (
     <div className="home-poppins">
       <style>{POPPINS_CSS}</style>
+      <style>{ABOUT_FLIGHT_CSS}</style>
+
+      {/* Udta hua tablet (sirf desktop pe, scroll ke saath hero se About tak) */}
+      <img
+        ref={flierRef}
+        src={tabletImg}
+        alt=""
+        aria-hidden="true"
+        draggable="false"
+        className="about-flier"
+      />
 
       <SeoMeta
         title={pageTitle}
@@ -143,7 +406,7 @@ export default function HomePage() {
       />
 
       {/* B. Hero Section */}
-      <section className="relative overflow-hidden bg-[#1a0a3a] text-white border-b border-indigo-900/40">
+      <section className="relative overflow-hidden bg-[#1a0a3a] text-white">
         <img
           src={heroBg}
           alt=""
@@ -152,7 +415,7 @@ export default function HomePage() {
           className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
         />
 
-        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10 py-14 md:py-20 lg:py-24 relative z-10">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10 pt-14 md:pt-20 lg:pt-24 pb-28 md:pb-32 lg:pb-[clamp(9rem,13vw,13rem)] relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
 
             {/* Left Content */}
@@ -242,68 +505,116 @@ export default function HomePage() {
 
           </div>
         </div>
+
+        {/* Wavy divider: hero ke neeche, About se pehle (static) */}
+        <div className="hero-wave" aria-hidden="true">
+          <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
+            {/* peeche ki halki layers */}
+            <path fill="#ffffff" fillOpacity="0.16" d="M0 118 C220 118 330 42 540 50 C760 58 930 118 1150 58 C1270 26 1360 6 1440 0 V200 H0 Z" />
+            <path fill="#ffffff" fillOpacity="0.32" d="M0 136 C220 136 340 62 540 68 C760 76 940 128 1160 76 C1280 48 1370 28 1440 16 V200 H0 Z" />
+            {/* aage ki solid white (About ke background jaisi) */}
+            <path fill="#ffffff" d="M0 156 C210 156 340 86 540 92 C760 99 950 142 1170 96 C1290 70 1380 52 1440 40 V200 H0 Z" />
+          </svg>
+        </div>
       </section>
 
-      {/* C. Company Introduction (FIXED: image no longer cropped) */}
-      <section className="py-16 md:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      {/* C. Company Introduction – FULL WIDTH. Hero ka tablet yahin land hota hai */}
+      <section
+        id="about-intro"
+        style={{ overflowX: 'clip' }}
+        className="relative z-30 w-full pt-2 md:pt-0 pb-16 md:pb-24 -mt-4 md:-mt-8 bg-gradient-to-b from-white via-slate-50 to-white"
+      >
+        <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-blue-200/30 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-cyan-200/30 blur-3xl" />
 
-            {/* Image + caption */}
+        <div className="relative w-full px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-20 items-center">
+
+            {/* Yahan tablet land hota hai (koi card nahi) */}
             <div className="lg:col-span-5 order-2 lg:order-1">
-              <div className="rounded-2xl overflow-hidden shadow-xl border border-slate-100 bg-[#081c4e]">
-                <img
-                  src="/Cyberpunk India Holographic Network.webp"
-                 alt="Digital technology and connected web development network"
-                  width="800"
-                  height="400"
-                  loading="lazy"
-                  className="w-full h-auto block"
-                />
-                <div className="px-5 py-4 bg-gradient-to-r from-[#081c4e] to-blue-900">
-                  <span className="text-[11px] uppercase tracking-wider font-semibold text-cyan-300">
-                    Engineering Excellence
-                  </span>
-                  <p className="text-base sm:text-lg font-semibold text-white leading-snug">
-                    Built for Real-World Reliability
-                  </p>
+              {/* landing jagah (tablet ki size/position yahin se measure hoti hai) */}
+              <div className="relative flex justify-center lg:-top-4 xl:-top-4">
+                <div ref={slotRef} className="relative h-[460px] sm:h-[560px] lg:h-[620px] xl:h-[680px] aspect-[827/1288]">
+                  <img
+                    ref={slotImgRef}
+                    src={tabletImg}
+                    alt="WebLaunch-Pro responsive website design shown on a tablet"
+                    width="827"
+                    height="1288"
+                    loading="lazy"
+                    decoding="async"
+                    draggable="false"
+                    className="about-tablet absolute inset-0 w-full h-full object-contain select-none"
+                  />
                 </div>
               </div>
             </div>
 
-            {/* Content */}
-            <div className="lg:col-span-7 order-1 lg:order-2 space-y-5">
-              <span className="text-xs font-semibold uppercase tracking-widest text-blue-600 bg-blue-50 px-3.5 py-1 rounded-full inline-block">
+            {/* Content (full width) */}
+            <div ref={copyRef} className="about-copy lg:col-span-7 order-1 lg:order-2 space-y-6">
+              <span
+                className="about-rise inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-blue-700 bg-blue-50 border border-blue-100 px-3.5 py-1.5 rounded-full"
+                style={{ '--i': 0 }}
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-60 animate-ping" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-600" />
+                </span>
                 About WebLaunch-Pro
               </span>
 
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#081c4e] tracking-tight leading-tight">
-                Your Trusted Website Development Company in India
-              </h2>
+              <div className="about-rise" style={{ '--i': 1 }}>
+                <h2 className="about-h text-2xl sm:text-3xl xl:text-[2.15rem] font-extrabold text-[#081c4e] leading-[1.2]">
+                  Your Trusted{' '}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-500 to-cyan-500">
+                    Website Development Company
+                  </span>{' '}
+                  in India
+                </h2>
+                <span className="about-h-line" aria-hidden="true" />
+              </div>
 
-              <p className="text-slate-600 leading-7 text-[15px] sm:text-base">
-                Choosing the top website development company in India starts with finding a team that understands your business, not just code. WebLaunch-Pro builds websites that help businesses get found on Google, build trust with visitors and turn clicks into enquiries. Your website works as your 24/7 sales representative, so we plan it with a clear structure, strong visuals and fast performance.
+              <p
+                className="about-rise text-slate-600 leading-7 text-sm sm:text-[15px] pl-4 border-l-[3px] border-blue-500/70"
+                style={{ '--i': 2 }}
+              >
+                Choosing the <strong className="font-semibold text-[#081c4e]">top website development company in India</strong> starts with finding a team that understands your business, not just code. WebLaunch-Pro builds websites that help businesses get found on Google, build trust with visitors and turn clicks into enquiries. Your website works as your 24/7 sales representative, so we plan it with a clear structure, strong visuals and fast performance.
               </p>
-              <p className="text-slate-600 leading-7 text-[15px] sm:text-base">
-                Our website development company in India handles the complete journey: planning, UI/UX design, frontend and backend development, SEO-friendly setup, deployment and ongoing maintenance. Whether you need a simple business website, a WordPress site, an online store or a custom web application, you work with one team from idea to launch, from our base in Bhopal, Madhya Pradesh to clients across India.
+              <p className="about-rise text-slate-600 leading-7 text-sm sm:text-[15px]" style={{ '--i': 3 }}>
+                Our website development company in India handles the complete journey: <strong className="font-semibold text-[#081c4e]">planning, UI/UX design, frontend and backend development, SEO-friendly setup, deployment and ongoing maintenance.</strong> Whether you need a simple business website, a WordPress site, an online store or a custom web application, you work with one team from idea to launch, from our base in Bhopal, Madhya Pradesh to clients across India.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                {aboutHighlights.map((item) => (
-                  <div
-                    key={item.t}
-                    className="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:bg-white hover:border-blue-200 hover:shadow-md transition-all"
-                  >
-                    <h3 className="font-semibold text-[#081c4e] text-sm mb-1.5">{item.t}</h3>
-                    <p className="text-[13px] text-slate-600 leading-relaxed">{item.d}</p>
-                  </div>
+              <div className="about-rise flex flex-wrap gap-2.5" style={{ '--i': 4 }}>
+                {['100% Mobile Responsive', 'Free SSL & Cloud Hosting', 'Transparent Fixed Pricing'].map((t) => (
+                  <span key={t} className="about-chip">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                    {t}
+                  </span>
                 ))}
               </div>
 
-              <div className="pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 xl:gap-4 pt-1">
+                {aboutHighlights.map((item, idx) => {
+                  const Icon = aboutIcons[idx % aboutIcons.length];
+                  return (
+                    <div
+                      key={item.t}
+                      className={`about-card about-card--${idx + 1} about-rise about-rise--card`}
+                      style={{ '--i': 5 + idx }}
+                    >
+                      <span className="about-card__icon"><Icon className="w-4 h-4" /></span>
+                      <h3 className="font-bold text-[#081c4e] text-sm mb-0.5">{item.t}</h3>
+                      <p className="text-xs text-slate-600 leading-snug">{item.d}</p>
+                      <span className="about-card__num" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="about-rise pt-1" style={{ '--i': 9 }}>
                 <Link
                   to="/about-us/"
-                  className="inline-flex items-center gap-2 text-blue-600 font-semibold text-sm hover:text-blue-700 group"
+                  className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#081c4e] text-white text-sm font-semibold shadow-lg shadow-blue-900/20 hover:bg-blue-700 transition-colors"
                 >
                   <span>Learn more about WebLaunch-Pro</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
