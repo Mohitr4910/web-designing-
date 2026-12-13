@@ -31,6 +31,7 @@ const services = Object.entries(modules)
       draft: !!meta.draft,
       fullPage: !!meta.fullPage,
       Component: mod.default || null,
+      HeroImage: mod.HeroImage || null,
       _file: fileSlug
     };
   })

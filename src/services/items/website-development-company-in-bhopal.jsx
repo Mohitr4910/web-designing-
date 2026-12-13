@@ -99,20 +99,20 @@ function Card({ icon: Icon, tone, title, children }) {
 
 /* ---------- inline illustration (no external image needed) ---------- */
 
-function HeroIllustration() {
+function HeroIllustration({ p = '' }) {
   return (
     <svg viewBox="0 0 560 360" role="img" aria-label="Responsive website design shown on desktop and mobile screens" className="w-full h-auto !my-0 !rounded-none">
       <defs>
-        <linearGradient id="wb-bg" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={`${p}wb-bg`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#eef4ff" />
           <stop offset="1" stopColor="#f8faff" />
         </linearGradient>
-        <linearGradient id="wb-hero" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={`${p}wb-hero`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#2563eb" />
           <stop offset="1" stopColor="#4f46e5" />
         </linearGradient>
       </defs>
-      <rect width="560" height="360" rx="24" fill="url(#wb-bg)" />
+      <rect width="560" height="360" rx="24" fill={`url(#${p}wb-bg)`} />
       <circle cx="60" cy="50" r="90" fill="#dbeafe" opacity=".55" />
       <circle cx="520" cy="320" r="110" fill="#e0e7ff" opacity=".6" />
 
@@ -127,7 +127,7 @@ function HeroIllustration() {
         <rect x="136" y="70" width="90" height="4" rx="2" fill="#cbd5e1" />
 
         {/* hero block */}
-        <rect x="66" y="100" width="368" height="92" rx="10" fill="url(#wb-hero)" />
+        <rect x="66" y="100" width="368" height="92" rx="10" fill={`url(#${p}wb-hero)`} />
         <rect x="84" y="118" width="150" height="10" rx="5" fill="#fff" />
         <rect x="84" y="136" width="200" height="6" rx="3" fill="#fff" opacity=".6" />
         <rect x="84" y="148" width="170" height="6" rx="3" fill="#fff" opacity=".6" />
@@ -155,7 +155,7 @@ function HeroIllustration() {
         <rect width="118" height="226" rx="22" fill="#0f172a" />
         <rect x="6" y="6" width="106" height="214" rx="17" fill="#fff" />
         <rect x="42" y="12" width="34" height="6" rx="3" fill="#0f172a" />
-        <rect x="14" y="30" width="90" height="64" rx="10" fill="url(#wb-hero)" />
+        <rect x="14" y="30" width="90" height="64" rx="10" fill={`url(#${p}wb-hero)`} />
         <rect x="24" y="42" width="50" height="7" rx="3.5" fill="#fff" />
         <rect x="24" y="56" width="66" height="5" rx="2.5" fill="#fff" opacity=".6" />
         <rect x="24" y="72" width="40" height="12" rx="6" fill="#fff" />
@@ -251,12 +251,17 @@ const trust = [
 
 /* ---------- page body ---------- */
 
+/* Mobile par heading ke neeche dikhne wali image */
+export function HeroImage() {
+  return <HeroIllustration p="m-" />;
+}
+
 export default function Body() {
   return (
     <>
       {/* Illustration + quick highlights */}
       <div className="!mt-2">
-        <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
+        <div className="hidden lg:block rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
           <HeroIllustration />
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 !mt-4">

@@ -11,7 +11,7 @@ export default function ServiceDetailPage() {
   const service = getService(serviceSlug);
   if (!service) return <NotFoundPage />;
 
-  const { title, full_description, short_description, deliverables, technologies, faqs, related, Component: Body } = service;
+  const { title, full_description, short_description, deliverables, technologies, faqs, related, Component: Body, HeroImage } = service;
   const pageTitle = service.meta_title || `${title} | ${SITE_NAME}`;
   const description = service.meta_description || short_description;
 
@@ -63,6 +63,9 @@ export default function ServiceDetailPage() {
             Our Services
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold text-[#081c4e] tracking-tight leading-tight mb-6">{title}</h1>
+          {HeroImage && (
+            <div className="lg:hidden mb-6"><HeroImage /></div>
+          )}
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">{short_description}</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link

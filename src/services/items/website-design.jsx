@@ -317,5 +317,21 @@ const CSS = `
   .hero-text p{font-size:16px;margin:0}
   .hero-text .ticks{margin:16px 0}
 }
+/* Mobile: heading, phir image, phir baaki content */
+@media(max-width:1023px){
+  .hero{gap:16px}
+  .hero-text{display:contents}
+  .hero-text>*{order:4;margin:0}
+  .hero-text>.label{order:1;justify-self:start}
+  .hero-text>h1{order:2}
+  .hero-img{order:3}
+  .wd .hero-text>.ticks{margin:0}
+  .process{display:flex;flex-direction:column}
+  .process>.wrap:first-of-type{display:contents}
+  .process>.wrap:first-of-type>*{order:3;padding:0 16px}
+  .process>.wrap:first-of-type>h2{order:1}
+  .process .process-img{order:2}
+  .process>.wrap:last-of-type{order:4;width:100%}
+}
 @media(prefers-reduced-motion:reduce){.wd *{transition:none!important}}
 `;

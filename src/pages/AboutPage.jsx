@@ -232,7 +232,7 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-6">
+              <div className="order-first lg:order-none lg:col-span-6">
                 {/* Yahi card laser ka "surface" hai: light iske top edge par girti hai */}
                 <div
                   ref={photoCardRef}
