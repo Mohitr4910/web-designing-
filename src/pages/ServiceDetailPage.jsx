@@ -43,6 +43,16 @@ export default function ServiceDetailPage() {
     });
   }
 
+  // meta.fullPage wali service apna poora design khud banati hai
+  if (service.fullPage && Body) {
+    return (
+      <>
+        <SeoMeta title={pageTitle} description={description} canonicalUrl={servicePath(service.slug)} schemaJson={schemaJson} />
+        <Body />
+      </>
+    );
+  }
+
   return (
     <div>
       <SeoMeta title={pageTitle} description={description} canonicalUrl={servicePath(service.slug)} schemaJson={schemaJson} />

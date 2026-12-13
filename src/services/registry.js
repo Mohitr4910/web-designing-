@@ -29,6 +29,7 @@ const services = Object.entries(modules)
       meta_description: meta.metaDescription || '',
       updated_at: meta.updated || null,
       draft: !!meta.draft,
+      fullPage: !!meta.fullPage,
       Component: mod.default || null,
       _file: fileSlug
     };
