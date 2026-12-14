@@ -40,6 +40,7 @@ const faqs = [
 
 export const meta = {
   title: 'Website Development',
+  order: 2,
   icon: 'code',
   fullPage: true,
   shortDescription: 'Website development in React, Django or WordPress: front end, back end and web apps, tested and live.',

@@ -32,6 +32,7 @@ const faqs = [
 
 export const meta = {
   title: 'Custom Website Development',
+  order: 3,
   icon: 'code',
   fullPage: true,
   shortDescription: 'Websites, web apps and stores planned around how your business works, with a written scope before we start.',

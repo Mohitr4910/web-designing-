@@ -37,6 +37,7 @@ const faqs = [
 
 export const meta = {
   title: 'Website Design',
+  order: 1,
   icon: 'layout',
   fullPage: true,
   shortDescription: 'Professional, mobile-friendly website design with custom layouts, fast loading and SEO-ready pages.',

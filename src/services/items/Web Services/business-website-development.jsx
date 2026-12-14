@@ -32,6 +32,7 @@ const faqs = [
 
 export const meta = {
   title: 'Business Website Development',
+  order: 5,
   icon: 'briefcase',
   fullPage: true,
   shortDescription: 'Clear business websites with service pages, easy enquiries and a mobile-friendly design.',

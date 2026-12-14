@@ -32,6 +32,7 @@ const faqs = [
 
 export const meta = {
   title: 'Portfolio Website Development',
+  order: 6,
   icon: 'user',
   fullPage: true,
   shortDescription: 'Portfolio website development for web developers and freelancers. Show projects, skills and contact details clearly. Get a written quote from WebLaunch Pro.',

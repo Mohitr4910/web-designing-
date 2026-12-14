@@ -40,6 +40,7 @@ const faqs = [
 
 export const meta = {
   title: 'E-Commerce Website Development',
+  order: 4,
   icon: 'shopping-cart',
   fullPage: true,
   shortDescription: 'Online stores with a product catalogue, cart, payments and order management, built and tested for you.',
