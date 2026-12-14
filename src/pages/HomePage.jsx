@@ -334,8 +334,8 @@ export default function HomePage() {
   const aboutHighlights = [
     { t: 'Human-Centered UI/UX', d: 'Clear visual hierarchy and layouts designed to keep visitors engaged and guide them to take action.' },
     { t: 'Modern Code Architecture', d: 'Clean PHP backends, secure database access and modular React components without unnecessary bloat.' },
-    // { t: 'Performance Conscious', d: 'Fast page loading and optimised Core Web Vitals for better user experience and search visibility.' },
-    // { t: 'Proactive Maintenance', d: 'Security updates, scheduled backups and direct phone or chat support after launch.' }
+    { t: 'Performance Conscious', d: 'Fast page loading and optimised Core Web Vitals for better user experience and search visibility.' },
+    { t: 'Proactive Maintenance', d: 'Security updates, scheduled backups and direct phone or chat support after launch.' }
   ];
 
   const pageTitle = 'Top Website Development Company in India | WebLaunch-Pro';
@@ -450,10 +450,6 @@ export default function HomePage() {
     </span>
   </span>
 </ParticleHeading>
-              {/* Mobile: heading ke theek neeche image */}
-              <div className="lg:hidden">
-                <ResponsiveShowcase bare />
-              </div>
               <p
                 className="text-sm sm:text-base xl:text-[1.05rem] text-slate-200 leading-relaxed max-w-2xl mx-auto lg:mx-0"
                 style={{ textShadow: '0 1px 8px rgba(0,0,0,0.6)' }}
@@ -503,7 +499,7 @@ export default function HomePage() {
             </div>
 
             {/* Right: animated device showcase (devices only, kata hua stage) */}
-            <div className="hidden lg:block lg:col-span-7 relative">
+            <div className="lg:col-span-7 relative">
               <ResponsiveShowcase bare />
             </div>
 
@@ -535,9 +531,9 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-20 items-center">
 
             {/* Yahan tablet land hota hai (koi card nahi) */}
-            <div className="hidden lg:block lg:col-span-5 lg:order-1">
+            <div className="lg:col-span-5 order-2 lg:order-1">
               {/* landing jagah (tablet ki size/position yahin se measure hoti hai) */}
-              <div className="relative flex justify-center lg:-top-4 xl:-top-4">
+              <div className="relative flex justify-center lg:-top-1 xl:-top-4">
                 <div ref={slotRef} className="relative h-[460px] sm:h-[560px] lg:h-[620px] xl:h-[680px] aspect-[827/1288]">
                   <img
                     ref={slotImgRef}
@@ -575,7 +571,6 @@ export default function HomePage() {
                   </span>{' '}
                   in India
                 </h2>
-                <img src={tabletImg} alt="WebLaunch-Pro responsive website design shown on a tablet" width="827" height="1288" loading="lazy" className="lg:hidden mt-6 mx-auto w-full max-w-[280px] h-auto" />
                 <span className="about-h-line" aria-hidden="true" />
               </div>
 
@@ -599,7 +594,9 @@ export default function HomePage() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 xl:gap-4 pt-1">
-                {aboutHighlights.map((item, idx) => {
+                {/* sirf neeche ke 2 cards (3 aur 4). Saare 4 chahiye to .slice(2) hata do */}
+                {aboutHighlights.slice(2).map((item, i) => {
+                  const idx = i + 2;
                   const Icon = aboutIcons[idx % aboutIcons.length];
                   return (
                     <div
