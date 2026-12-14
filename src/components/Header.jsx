@@ -13,13 +13,16 @@ import {
   Code,
   Layers
 } from 'lucide-react';
-import { listServices, servicePath } from '../services/registry';
+import { listServices, listCategories, servicePath } from '../services/registry';
 
   export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdown, setServicesDropdown] = useState(false);
+  const [openCat, setOpenCat] = useState(null); // hover par kaunsa category flyout khula hai
   const location = useLocation();
+  const categories = listCategories();
+  const isActiveService = sv => location.pathname.replace(/\/+$/, '') === servicePath(sv.slug).replace(/\/+$/, '');
 
   // Home page par header hero ke upar transparent glass hota hai, baaki pages par pehle jaisa white.
   const isHome = location.pathname === '/';
@@ -40,6 +43,7 @@ import { listServices, servicePath } from '../services/registry';
   useEffect(() => {
     setMobileMenuOpen(false);
     setServicesDropdown(false);
+    setOpenCat(null);
   }, [location.pathname, location.hash]);
 
   return (
@@ -116,7 +120,7 @@ import { listServices, servicePath } from '../services/registry';
             <div 
               className="relative group py-2"
               onMouseEnter={() => setServicesDropdown(true)}
-              onMouseLeave={() => setServicesDropdown(false)}
+              onMouseLeave={() => { setServicesDropdown(false); setOpenCat(null); }}
             >
               <Link 
                 to="/services/" 
@@ -129,21 +133,42 @@ import { listServices, servicePath } from '../services/registry';
               </Link>
 
               {servicesDropdown && (
-                <div className="absolute top-full left-0 w-72 text-slate-700 bg-white rounded-xl shadow-xl border border-slate-100 p-3 animate-fadeIn">
-                  {/* Services src/services/items/*.jsx se auto aati hain - sab ek hi list me */}
-                  <div className="max-h-[70vh] overflow-y-auto">
-                    {listServices().map(sv => (
-                      <Link
-                        key={sv.slug}
-                        to={servicePath(sv.slug)}
-                        className={`block px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition text-[13.5px] ${
-                          location.pathname.replace(/\/+$/, '') === servicePath(sv.slug).replace(/\/+$/, '') ? 'text-blue-600 font-semibold' : ''
+                <div className="absolute top-full left-0 w-64 text-slate-700 bg-white rounded-xl shadow-xl border border-slate-100 p-3 animate-fadeIn">
+                  {/* Categories ek ke niche ek (src/services/items/<folder>/ se auto). Hover par us category ke pages ka flyout khulta hai */}
+                  {categories.map(cat => (
+                    <div
+                      key={cat.key}
+                      className="relative"
+                      onMouseEnter={() => setOpenCat(cat.key)}
+                    >
+                      <div
+                        className={`flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer text-[14px] font-semibold transition ${
+                          openCat === cat.key ? 'bg-blue-50 text-blue-600' : 'hover:bg-blue-50 hover:text-blue-600'
                         }`}
                       >
-                        {sv.title}
-                      </Link>
-                    ))}
-                  </div>
+                        <span>{cat.title}</span>
+                        <ChevronDown className="w-4 h-4 -rotate-90 text-slate-400" />
+                      </div>
+
+                      {openCat === cat.key && (
+                        <div className="absolute top-0 left-full pl-2 z-50">
+                          <div className="w-72 max-h-[70vh] overflow-y-auto bg-white rounded-xl shadow-xl border border-slate-100 p-2 animate-fadeIn">
+                            {cat.services.map(sv => (
+                              <Link
+                                key={sv.slug}
+                                to={servicePath(sv.slug)}
+                                className={`block px-3 py-2 rounded-lg hover:bg-blue-50 hover:text-blue-600 transition text-[13.5px] ${
+                                  isActiveService(sv) ? 'text-blue-600 font-semibold' : ''
+                                }`}
+                              >
+                                {sv.title}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ))}
                   <div className={`${listServices().length ? 'pt-2 mt-2 border-t border-slate-100' : ''}`}>
                     <Link
                       to="/services/"
@@ -202,8 +227,15 @@ import { listServices, servicePath } from '../services/registry';
                 Services
               </span>
               <div className={`pl-3 space-y-1 text-sm ${ds}`}>
-                {listServices().map(sv => (
-                  <Link key={sv.slug} to={servicePath(sv.slug)} className="block py-1.5">{sv.title}</Link>
+                {categories.map(cat => (
+                  <div key={cat.key} className="pb-1">
+                    {categories.length > 1 && (
+                      <span className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mt-2 mb-1">{cat.title}</span>
+                    )}
+                    {cat.services.map(sv => (
+                      <Link key={sv.slug} to={servicePath(sv.slug)} className="block py-1.5">{sv.title}</Link>
+                    ))}
+                  </div>
                 ))}
                 <Link to="/services/" className={`block py-1 font-semibold ${isHome ? 'text-cyan-300' : 'text-blue-600'}`}>View All Services →</Link>
               </div>

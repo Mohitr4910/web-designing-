@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FaWhatsapp } from 'react-icons/fa';
-import hero from '../../assets/website-design/Custom Website Development.webp';
+import hero from '../../../assets/website-design/Custom Website Development.webp';
 
 const faqs = [
   {

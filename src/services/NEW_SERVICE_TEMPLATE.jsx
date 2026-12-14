@@ -1,7 +1,10 @@
 /**
  * NAYI SERVICE BANANE KA TEMPLATE
  * -------------------------------
- * 1. Is file ko COPY karo aur src/services/items/ folder me paste karo
+ * 1. Is file ko COPY karo aur src/services/items/<folder>/ me paste karo
+ *    (items/technology/ -> Technology column, items/industry/ -> Industry column.
+ *     Naya folder banaoge to header menu me naya column apne aap ban jayega.)
+ *    Dhyan: import path folder ke hisaab se hota hai (items/technology/ se assets ke liye '../../../assets/...')
  * 2. File ka naam rakho jaise: web-development-in-bhopal.jsx   (ye naam hi URL banega -> /services/web-development-in-bhopal/)
  * 3. Neeche meta badlo. Save karo - ye apne aap ho jayega:
  *      /services/ listing me card, /services/<slug>/ page, sitemap entry, footer link

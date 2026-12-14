@@ -6,7 +6,7 @@ import {
   PenTool, Rocket, CheckCircle2, ArrowRight, MapPin, Stethoscope, GraduationCap, Store, Utensils,
   Home, BookOpen, Lightbulb, Handshake, Clock, BadgeCheck, Headphones, GraduationCap as Training
 } from 'lucide-react';
-import { SITE_NAME } from '../../config/site';
+import { SITE_NAME } from '../../../config/site';
 
 export const meta = {
   title: 'Website Development Company in Bhopal',

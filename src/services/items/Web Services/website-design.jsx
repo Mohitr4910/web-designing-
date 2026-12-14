@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import heroBg from '../../assets/website-design/Minimal Cyan Bubble Abstract Background.webp';
-import hero from '../../assets/website-design/Teal Laptop UI Teamwork Scene.webp';
-import processImg from '../../assets/website-design/our-process.webp';
+import heroBg from '../../../assets/website-design/Minimal Cyan Bubble Abstract Background.webp';
+import hero from '../../../assets/website-design/Teal Laptop UI Teamwork Scene.webp';
+import processImg from '../../../assets/website-design/our-process.webp';
 
 const faqs = [
     {
